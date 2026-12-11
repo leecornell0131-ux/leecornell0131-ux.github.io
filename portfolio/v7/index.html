@@ -376,7 +376,7 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
   <article class="case mon" data-n="01"><div class="bezel"><div class="screen"><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="기존 동축 차연산은 굴곡 그림자까지 잡고, Dark Field Ring 조명은 그림자 없이 도포액만 밝게 보이는 개념도">
 <g font-size="11" fill="#5A6879">
 <text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text>
-<text x="260" y="20" font-weight="700" fill="#152132">개조 · Dark Field Ring (Red)</text></g>
+<text x="260" y="20" font-weight="700" fill="#152132">개조 · Dark Field Ring (Red) 차연산</text></g>
 <!-- left -->
 <g>
 <rect x="70" y="34" width="80" height="14" rx="3" fill="#C9D3E0"/><text x="110" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라 + 동축</text>
@@ -397,11 +397,11 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 <path d="M260 130 H320 C332 130 336 104 350 104 C364 104 368 130 380 130 H460" fill="none" stroke="#152132" stroke-width="2"/>
 <path d="M332 128 C340 110 360 110 368 128 Z" fill="#2C66DA" opacity=".55"/>
 <text x="260" y="160" font-size="10.5" fill="#152132">낮은 각도 링 조명으로 그림자 제거</text>
-<text x="260" y="175" font-size="10.5" fill="#2C66DA">Blue 채널만 써서 도포액만 검출 · 99%</text>
+<text x="260" y="175" font-size="10.5" fill="#2C66DA">같은 차연산, 그림자 없이 도포액만 · 99%</text>
 </g>
-</svg><div class="ba"><figure><img src="../img/elb_before.png" alt="예시 영상. 기존 차연산 결과에 도포 라인 아래 그림자가 얼룩 노이즈로 함께 잡힘" loading="lazy"><figcaption>기존 차연산 · 그림자 노이즈</figcaption></figure><figure><img src="../img/elb_after.png" alt="예시 영상. 개조 후 도포 라인만 깨끗하게 남음" loading="lazy"><figcaption>개조 후 · 도포면만</figcaption></figure></div><p class="fnote">계산으로 만든 예시 영상입니다. 실제 고객 영상이 아닙니다.</p></figure><dl class="rows">
-   <dt>문제</dt><dd>굴곡 때문에 생긴 그림자까지 차연산에 잡혀 과검출</dd>
-   <dt>판단</dt><dd>알고리즘보다 영상이 먼저. Dark Field Ring(Red)과 Blue 채널로 그림자를 지움</dd>
+</svg><div class="ba"><figure><img src="../img/elb_before.png" alt="예시 영상. 동축 조명 차연산 결과에 도포 라인 아래 그림자가 얼룩 노이즈로 함께 잡힘" loading="lazy"><figcaption>동축 조명 차연산 · 그림자 노이즈</figcaption></figure><figure><img src="../img/elb_after.png" alt="예시 영상. Dark Field 조명 차연산 결과, 도포 라인만 깨끗하게 남음" loading="lazy"><figcaption>Dark Field 차연산 · 도포면만</figcaption></figure></div><p class="fnote">계산으로 만든 예시 영상입니다. 실제 고객 영상이 아닙니다.</p></figure><dl class="rows">
+   <dt>문제</dt><dd>동축 조명으로 차연산을 하니 굴곡 그림자까지 잡혀 과검출</dd>
+   <dt>판단</dt><dd>차연산은 그대로 두고 조명을 바꿈. Dark Field Ring(Red)과 Blue 채널로 그림자가 없는 영상을 만듦</dd>
    <dt>결과</dt><dd class="res">검출률 99%, 양산 10개 라인 셋업. 경쟁사도 같은 콘셉트 채택</dd></dl></div></div><div class="stand"></div></article>
   <article class="case mon" data-n="02"><div class="bezel"><div class="screen"><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="배율을 올릴수록 FOV 중심이 같은 방향으로 더 크게 치우치고, 마스터 지그로 배율별 XY 오프셋을 재서 스테이지로 보정하는 개념도">
 <defs><marker id="wbm" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#D9534F"/></marker></defs>
