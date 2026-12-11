@@ -344,8 +344,8 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
    <dt>운영</dt><dd>0.5 µm 영역은 작은 진동에도 기구가 달라짐. 그래서 매 생산 전 마스터 지그로 다시 캘리브레이션하고, 저배율로 마크를 찾은 뒤 오프셋을 적용해 고배율 센터링</dd>
    <dt>결과</dt><dd class="res">8축 배치안과 배율별 센터링 보정 절차 확보 (시양산 진행 중)</dd></dl></article>
   <article class="case" data-rv><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p><dl class="rows">
-   <dt>문제</dt><dd>레이저 가공 위치와 카메라 좌표가 어긋남</dd>
-   <dt>판단</dt><dd>오프셋 값을 시각화해 렌즈 왜곡(술통형)으로 판단하고 Calibration을 직접 공부</dd>
+   <dt>문제</dt><dd>150×150 PCB 안 Stiffener 약 30개를 한 번에 찍어 좌표를 보정하는데, 레이저 가공 위치가 어긋남</dd>
+   <dt>판단</dt><dd>제품 위치별 오프셋을 엑셀에 정리해 보니 FOV 중심은 거의 0, 왼쪽으로 갈수록 마이너스, 오른쪽으로 갈수록 플러스로 커짐. 술통형 렌즈 왜곡이라고 판단하고 Calibration을 직접 찾아 공부 (2017년, 신입 때)</dd>
    <dt>한 일</dt><dd>레이저로 Checker Board를 직접 그려 Calibration 패턴을 만들고 Lens Calibration 적용</dd>
    <dt>결과</dt><dd class="res">좌표 오프셋 해결</dd></dl></article>
   <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><dl class="rows">
