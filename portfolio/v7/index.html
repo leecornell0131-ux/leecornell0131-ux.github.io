@@ -406,12 +406,27 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
   <article class="case mon" data-n="02"><div class="bezel"><div class="screen"><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="배율을 올릴수록 FOV 중심이 같은 방향으로 더 크게 치우치고, 마스터 지그로 배율별 XY 오프셋을 재서 스테이지로 보정하는 개념도">
 <defs><marker id="wbm" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#D9534F"/></marker></defs>
 <text x="20" y="20" font-size="11" font-weight="700" fill="#152132">배율↑ → 같은 방향, 더 크게</text>
+<style>
+.wbz .z5{animation:wb5 7s infinite}.wbz .z15{animation:wb15 7s infinite}
+@keyframes wb5{0%,20.0%{opacity:0}28.6%,91.4%{opacity:1}100%{opacity:0}}
+@keyframes wb15{0%,51.4%{opacity:0}60.0%,91.4%{opacity:1}100%{opacity:0}}
+.wbz .dot{animation:wbd 7s infinite}
+@keyframes wbd{0%,20.0%{transform:translate(0,0)}31.4%,51.4%{transform:translate(14px,7px)}62.9%,91.4%{transform:translate(38px,20px)}98.6%,100%{transform:translate(0,0)}}
+.wbz .vec{transform-box:fill-box;transform-origin:left center;animation:wbv 7s infinite}
+@keyframes wbv{0%,20.0%{transform:scaleX(0)}31.4%,51.4%{transform:scaleX(.37)}62.9%,91.4%{transform:scaleX(1)}98.6%,100%{transform:scaleX(0)}}
+.wbz .zl{animation:wbl 7s infinite}
+@media (prefers-reduced-motion:reduce){.wbz *{animation:none!important}.wbz .z5,.wbz .z15{opacity:1}.wbz .dot{transform:translate(38px,20px)}}
+</style><g class="wbz">
 <rect x="20" y="34" width="150" height="150" fill="none" stroke="#C9D3E0" stroke-width="1.5"/>
-<rect x="69" y="77" width="80" height="80" fill="none" stroke="#7FB0FF" stroke-width="1.5"/>
-<rect x="115" y="111" width="36" height="36" fill="none" stroke="#2C66DA" stroke-width="1.8"/>
-<line x1="95" y1="109" x2="131" y2="127" stroke="#D9534F" stroke-width="1.8" marker-end="url(#wbm)"/>
-<circle cx="95" cy="109" r="3.2" fill="#152132"/><circle cx="109" cy="116" r="3" fill="#7FB0FF"/><circle cx="133" cy="129" r="3" fill="#2C66DA"/>
-<g font-size="9.5"><text x="24" y="46" fill="#5A6879">1x</text><text x="73" y="89" fill="#5A6879">5x</text><text x="119" y="143" fill="#2C66DA">15x</text></g>
+<line x1="95" y1="38" x2="95" y2="180" stroke="#9AA9BD" stroke-dasharray="3 3"/><line x1="24" y1="109" x2="166" y2="109" stroke="#9AA9BD" stroke-dasharray="3 3"/>
+<g class="z5"><rect x="69" y="77" width="80" height="80" fill="none" stroke="#7FB0FF" stroke-width="1.6"/><text x="73" y="89" font-size="9.5" fill="#5A6879">5x</text></g>
+<g class="z15"><rect x="115" y="111" width="36" height="36" fill="none" stroke="#2C66DA" stroke-width="1.8"/><text x="119" y="143" font-size="9.5" fill="#2C66DA">15x</text></g>
+<g transform="translate(95,109) rotate(27.76)"><line class="vec" x1="0" y1="0" x2="42.9" y2="0" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="4 3"/></g>
+<circle cx="95" cy="109" r="3.2" fill="#152132"/>
+<circle class="dot" cx="95" cy="109" r="4" fill="#D9534F"/>
+<text x="24" y="46" font-size="9.5" fill="#5A6879">1x</text>
+<text x="99" y="104" font-size="9" fill="#5A6879">1x 중심</text>
+</g>
 <text x="20" y="198" font-size="9.5" fill="#5A6879">방향은 같고 배율이 높을수록 크기만 커짐 · 카메라마다 다름</text>
 <g font-size="10.5" fill="#152132">
 <text x="200" y="20" font-weight="700">보정 절차</text>
