@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="머신비전 광학 엔지니어 이태우가 AI 에이전트로 만든 비전 SW 3종">
-<title>이태우 AI 활용 사례</title>
+<meta name="description" content="머신비전 광학 엔지니어 이태우의 현장 판단 사례와, 그 판단을 빠르게 하려고 만든 도구">
+<title>이태우 · 머신비전 광학 엔지니어</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
@@ -290,67 +290,110 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 /* 등장 효과 줄이기: 스크롤 단계 흐림 완화 */
 @media (min-width:901px){.step{opacity:.5}}
 .spec .v{color:#3A3F4A}.tl li::before{border-color:var(--ink);border-width:2px;width:12px;height:12px;left:-32px;top:8px}.certs span{color:var(--on)}
+
+/* ===== v6: 엔지니어 판단 중심 ===== */
+.hero-in{padding-block:150px 120px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.12;letter-spacing:-.045em}
+.hero .role{max-width:34ch}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px}
+.case h3{font-size:22px;font-weight:780;letter-spacing:-.03em}
+.case .sub{color:var(--mute);font-size:14.5px;margin-top:4px}
+.rows{margin:18px 0 0;display:grid;grid-template-columns:72px 1fr;gap:10px 14px;font-size:15.5px}
+.rows dt{font-weight:700;color:var(--mute);font-size:14px;padding-top:2px}
+.rows dd{margin:0;color:#2A2E36}
+.rows dd.res{color:var(--ink);font-weight:700}
+.case.wide{grid-column:1/-1}
+.tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.tool:first-of-type{border-top:0}
+.tool img{border-radius:12px;border:1px solid var(--line);width:100%}
+.tool .cap{font-size:13.5px;color:var(--mute);margin-top:10px}
+.tool h3{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.035em}
+.tool .one{margin-top:6px;color:var(--mute);font-size:16px}
+.tool .rows{grid-template-columns:96px 1fr}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+@media (max-width:900px){.cases{grid-template-columns:1fr}.tool{grid-template-columns:1fr}.rows,.tool .rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:10px}.hero-in{padding-block:100px 80px}}
 </style></head>
 <body>
-<nav class="nav" aria-label="섹션"><a class="me" href="#top">이태우</a><a href="#why">방향</a><a href="#projects">프로젝트</a><a href="#base">배경 경력</a><a href="#contact">연락처</a></nav>
+<nav class="nav" aria-label="섹션"><a class="me" href="#top">이태우</a><a href="#cases">판단 사례</a><a href="#tools">도구</a><a href="#base">광학계</a><a href="#contact">연락처</a></nav>
 <header class="hero" id="top">
  <div class="w hero-in">
-  <span class="tag"><i></i>이태우 · Machine Vision Optical Engineer · 경력 9년</span>
-  <h1>AI 활용 사례</h1>
-  <p class="role">9년 동안 현장에서 쌓은 광학·비전 경험으로, 검토와 검증을 빠르게 해 주는 도구를 AI 에이전트와 함께 만들고 있습니다.</p>
-  <p class="lede">측정·보고서용 영상 분석 도구, 노드 기반 검사 프로그램, 딥러닝 학습·추론 엔진. 육아휴직 기간(2026년 9–10월)에 현장에서 아쉬웠던 도구 세 가지를 만들어 하나로 연결했습니다.</p>
+  <span class="tag"><i></i>이태우 · 머신비전 광학 엔지니어 · 경력 9년</span>
+  <h1>현장 문제를 정의하고<br>검증으로 답합니다</h1>
+  <p class="role">광학계 검토, 조명 선정, 검사 셋업을 9년 동안 해 왔습니다.</p>
+  <p class="lede">판단에 필요한 도구가 없으면 AI 에이전트에게 맡겨 만들고, 결과가 맞는지는 제가 검증합니다.</p>
  </div>
- <div class="stage" data-scrub="sticky" data-rm="1"><div class="pin"><div class="dev"><img src="img/nv_designer.jpg" alt="NodeVision Designer 화면. 부품 영상 위 검출 결과와 아래 노드 그래프"></div><p class="dev-cap">NodeVision SW Designer · 실제 실행 화면</p></div></div>
 </header>
 <div class="w stats">
-<div class="stat" data-rv><b><span>3</span><small>개</small></b><span class="lb">직접 만든 비전 SW</span></div>
-<div class="stat" data-rv style="--d:.08s"><b><span>15.8</span><small>ms</small></b><span class="lb">검사 1회 판정 시간(택트)</span></div>
-<div class="stat" data-rv style="--d:.16s"><b><span>0.047</span><small>px</small></b><span class="lb">패턴 위치 오차</span></div>
-<div class="stat" data-rv style="--d:.24s"><b>하루</b><span class="lb">광학 데모 → 검사 콘셉트 보고서</span></div></div>
-<section class="sec" id="why"><div class="w">
- <div class="sh" data-rv><h2>본업은 광학계 검토와 검사 설계입니다. AI 에이전트는 그 일의 범위를 넓혀 줍니다</h2><p>SW 인력을 대신하려고 만든 도구가 아닙니다. 고객 맞춤 UI나 AI를 쓸 수 없는 FAB 환경처럼 SW 팀이 꼭 필요한 일은 여전히 많습니다. 다만 앞으로는 AI에 의존하는 사람과 AI로 더 많은 일을 해내는 사람으로 나뉠 것이라 보고 저는 후자가 되려고 합니다.</p></div>
- <div class="bento"><div class="bx s2" data-rv style="--d:0.0s"><h3>새 기술 습득</h3><ul><li>AI 코딩 에이전트(Codex·Claude)에게 일을 나눠 지시하고 결과를 검증하는 방법을 익힘</li><li>HALCON·Cognex가 쓰는 알고리즘 원리를 문서로 조사해 구현 방향을 정함</li><li>현장에서 SW 문제가 가장 많이 나는 지점을 요구사항으로 먼저 짚어 줌</li></ul><p class="ev">코드는 에이전트 · 설계와 검증은 직접</p></div><div class="bx s2" data-rv style="--d:0.08s"><h3>자동화</h3><ul><li>반복 측정·폴더 일괄 검사를 버튼 하나로</li><li>학습 → 내보내기 → 검증을 명령 한 줄로</li><li>고칠 때마다 회귀 시험·화면 시험 자동 실행</li></ul><p class="ev">정답 좌표 회귀 시험 · 화면 자동 캡처 시험</p></div><div class="bx s2" data-rv style="--d:0.16s"><h3>내재화</h3><ul><li>상용 툴·외부에 맡기던 검사 레시피와 AI 재학습을 직접 운영 가능한 형태로</li><li>설치 파일, 라이선스 발급, 사용자·실습 매뉴얼까지 제작</li></ul><p class="ev">설치 파일 · 사용자/실습 매뉴얼 · 라이선스</p></div><div class="bx s4 dk" data-rv><p class="q" style="margin-top:14px">AI가 코드를 써 준다고 누구나 이런 프로그램을 만들지는 못합니다. 무엇을 만들지 분명하게 지시하고 어느 과정에서 문제가 가장 많이 생기는지 겪어 본 사람이 알려 줘야 AI도 제대로 일합니다.</p></div><div class="bx s2" data-rv style="--d:.08s"><p class="eb">현장 문제와 대응 기능</p><ul class="ex"><li><span>조명·위치 변동으로 생기는 과검출 →</span><b>기준 영상 비교</b></li><li><span>작업자 공차 남용 →</span><b>티칭 범위 제한</b></li><li><span>레시피 실수 →</span><b>레시피 관리이력 로그화</b></li><li><span>기구물의 공차 수준 ↔</span><b>광학계 검사사양 최적화</b></li></ul></div><div class="bx s6" data-rv><p class="eb">AI 에이전트와 일하는 방식</p><div class="how"><div><b>제가 정하는 것</b><p>무엇을 만들지, 어떤 방식이 현장에 맞는지, 결과가 맞는지</p></div><div><b>에이전트가 하는 것</b><p>코드 작성(Codex · Claude), 테스트 실행, 문서 초안</p></div><div><b>이어받기</b><p>기능마다 작업 이력 문서를 남겨 다음 작업자(사람이든 에이전트든)가 바로 이어감</p></div><div><b>SW 팀과는</b><p>요구사항을 말 대신 동작하는 프로토타입으로 전달</p></div></div></div></div>
-</div></section>
-<section class="sec" id="projects" style="padding-bottom:0"><div class="w">
- <div class="sh" data-rv><h2>뷰어가 검사기가 되고, 검사기에 AI가 붙었습니다</h2><p>세 프로그램은 차례로 이어져 있습니다. 뷰어의 측정·전처리 기능을 검사기에 옮겨 썼고, AI 엔진이 학습한 모델은 검사기의 노드 하나로 들어갑니다.</p></div>
- <div class="map" data-rv role="img" aria-label="ImageViewer V3의 측정·전처리가 NodeVision SW로, VisionForge AI의 학습망 .vfpkg가 NodeVision의 AI Inspect 노드로 들어가는 구조">
-  <a class="mc" href="#p1" style="text-decoration:none"><small>2026.09 → V3</small><b>ImageViewer V3</b><p>측정 · 전처리 조합 · 원 지름<br>ImageJ 기능을 한 화면에</p></a>
-  <div class="conn"><span>측정 · 전처리 이식</span></div>
-  <a class="mc mid" href="#p2" style="text-decoration:none"><small>2026.10</small><b>NodeVision SW</b><p>노드 연결로 검사 레시피 제작<br>Designer + 현장용 Runtime · AI Inspect 노드</p></a>
-  <div class="conn r"><span>학습망 .vfpkg</span></div>
-  <a class="mc" href="#p3" style="text-decoration:none"><small>2026.09–10</small><b>VisionForge AI</b><p>라벨링 · 학습 · C++ 추론<br>Segmentation / Classification</p></a>
+<div class="stat" data-rv><b>9<small>년</small></b><span class="lb">라인스캔·에어리어·고배율 광학계 셋업</span></div>
+<div class="stat" data-rv><b>10<small>개 라인</small></b><span class="lb">ELB 도포액 검출 광학계 양산 셋업</span></div>
+<div class="stat" data-rv><b>0.5<small>µm</small></b><span class="lb">Wafer Bonding 얼라인 광학계</span></div>
+<div class="stat" data-rv><b>70<small>%</small></b><span class="lb">설비 매뉴얼 번역 비용 절감</span></div></div>
+
+<section class="sec" id="cases"><div class="w">
+ <div class="sh" data-rv><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다.</p></div>
+ <div class="cases">
+  <article class="case" data-rv><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><dl class="rows">
+   <dt>문제</dt><dd>도포 전후 영상을 빼서 도포면만 찾는 차연산 방식이었는데, 도포 영역에 굴곡이 있어 도포 후 그림자가 생기고 그 그림자까지 불량으로 잡힘</dd>
+   <dt>판단</dt><dd>알고리즘이 아니라 영상에서 그림자를 없애야 한다고 봄. 각도를 맞춘 Dark Field Ring 조명으로 바꾸고, 파장을 비교해 가장 잘 보인 Red를 선택. 채널 중 도포면 대비가 가장 뚜렷한 Blue 채널만 사용</dd>
+   <dt>결과</dt><dd class="res">검출률 99% (고객사 자재 문제 제외). 10개 양산라인 셋업, 이후 경쟁사 라인도 같은 콘셉트를 채택</dd></dl></article>
+  <article class="case" data-rv><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><dl class="rows">
+   <dt>문제</dt><dd>웨이퍼를 적층하는 공정이라 조금만 틀어져도 쇼트가 나서 100% 정렬이 필요함. 1–15× 전동 줌 광학계 8개. 배율을 올릴수록 FOV 중심이 한쪽으로 치우침</dd>
+   <dt>원인</dt><dd>CCD 센터, 렌즈 센터, 경통 센터가 조립상 일치하지 않는 줌 동심 문제. 치우침 양은 배율 구간마다, 카메라마다 다름</dd>
+   <dt>판단</dt><dd>미세 패턴을 새긴 Photomask를 마스터 지그로 쓰고, 1× 기준 센터링 뒤 배율별 XY 치우침을 측정해 카메라마다 개별 오프셋을 넣음. 고배율로 갈 때 스테이지 보정 이동이 따라가도록 보정 순서를 정의하고 SW 담당자에게 구현 요청</dd>
+   <dt>운영</dt><dd>0.5 µm 영역은 작은 진동에도 기구가 달라짐. 그래서 매 생산 전 마스터 지그로 다시 캘리브레이션하고, 저배율로 마크를 찾은 뒤 오프셋을 적용해 고배율 센터링</dd>
+   <dt>결과</dt><dd class="res">8축 배치안과 배율별 센터링 보정 절차 확보 (시양산 진행 중)</dd></dl></article>
+  <article class="case" data-rv><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p><dl class="rows">
+   <dt>문제</dt><dd>150×150 PCB 안 Stiffener 약 30개를 한 번에 찍어 좌표를 보정하는데, 레이저 가공 위치가 어긋남</dd>
+   <dt>판단</dt><dd>제품 위치별 오프셋을 엑셀에 정리해 보니 FOV 중심은 거의 0, 왼쪽으로 갈수록 마이너스, 오른쪽으로 갈수록 플러스로 커짐. 술통형 렌즈 왜곡이라고 판단하고 Calibration을 직접 찾아 공부 (2017년, 신입 때)</dd>
+   <dt>한 일</dt><dd>레이저로 Checker Board를 직접 그려 Calibration 패턴을 만들고 Lens Calibration 적용</dd>
+   <dt>결과</dt><dd class="res">좌표 오프셋 해결</dd></dl></article>
+  <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><dl class="rows">
+   <dt>문제</dt><dd>평평해야 할 소재에 생긴 요철·주름을 한 장의 영상으로는 강하게 드러내기 어려움</dd>
+   <dt>판단</dt><dd>방향이 다른 Dark Field 영상을 합성하면 요철이 강조되는 Photometric Stereo를 선택. 상하좌우 Dark Field 4개에 측정 검사용 동축 1개를 더해 라인스캔 1대로 1스캔 5영상을 얻도록 멀티스트로브 구성</dd>
+   <dt>설계</dt><dd>검출 대상이 100 µm 수준이라 광학계 해상도를 약 30 µm로 여유 있게 잡음</dd>
+   <dt>요령</dt><dd>Dark Field 4장 중 표현이 약한 영상은 동축 조명을 아주 약하게 같이 켜서 촬영. 합성 영상이 더 선명해짐</dd>
+   <dt>결과</dt><dd class="res">합성 영상을 AI Segmentation으로 검사하는 장비 납품. 검출력 관련 고객 불만 없음</dd></dl></article>
+  <article class="case wide" data-rv><h3>폴란드 이차전지 물류 프로젝트</h3><p class="sub">해외 셋업·PM</p><dl class="rows">
+   <dt>문제</dt><dd>영어·폴란드어·우크라이나어 설비 매뉴얼 500쪽이 필요하고, 외부 번역 견적이 큼</dd>
+   <dt>한 일</dt><dd>셋업·PM을 하면서 현지 인력과 매뉴얼을 직접 제작</dd>
+   <dt>결과</dt><dd class="res">외부 견적 대비 비용 70% 절감</dd></dl></article>
  </div>
 </div></section>
-<section class="chap" id="p1"><div class="w">
- <div class="cht" data-rv><span class="pill">V2 2026.09 · V3 2026.11</span><h2>ImageViewer V3</h2><p class="tg">ImageJ 기능을 현장 동선에 맞게 묶고, 전처리 조합을 끌어 놓아 바로 검토하는 영상 분석 도구</p><div class="stk"><span>C# .NET 8</span><span>WPF</span><span>OpenCvSharp</span><span>전처리 프리셋 8종</span><span>원 지름 4–720방향 측정</span><span>16-bit · float 영상</span></div></div>
- <div class="scr"><div class="frame"><div class="fr"><div class="st"><img src="img/iv3_workspace.jpg" alt="ImageViewer V3 메인 작업대. 왼쪽 알고리즘 목록, 가운데 사각 ROI가 그려진 영상, 아래 처리 스택(가우시안 → Canny 외곽선), 오른쪽 파라미터" loading="lazy" data-cap="V3 메인 작업대. 왼쪽 알고리즘을 영상의 ROI에 끌어 놓으면 그 영역의 처리 순서가 아래에 쌓이고, 노드를 눌러 오른쪽에서 값을 바꿉니다." class=on><img src="img/iv3_diameter.jpg" alt="원 검출·지름 측정. 원 둘레에 36방향 지름 교점 번호가 표시되고, 평균·최소·최대 지름과 원형도, 오른쪽에 각도별 지름 표" loading="lazy" data-cap="원 검출·지름. 피팅 중심을 지나는 지름을 36방향(4–720 설정)으로 재고 평균·최소·최대·표준편차와 원형도, 각도별 값을 표와 CSV로 냅니다. 짧은 지름은 파랑, 긴 지름은 노랑."><img src="img/iv3_preset.jpg" alt="전처리 검토 창. 외곽선 찾기 프리셋(가우시안 → Canny)의 원본과 처리 결과를 나란히 비교" loading="lazy" data-cap="프리셋 검토 창. 외곽선 찾기·불균일 조명 인쇄·저대비 경계 같은 목적별 조합을 원본과 나란히 보고, 비교 PNG로 바로 저장합니다."></div></div><p class="fcap">V3 메인 작업대. 왼쪽 알고리즘을 영상의 ROI에 끌어 놓으면 그 영역의 처리 순서가 아래에 쌓이고, 노드를 눌러 오른쪽에서 값을 바꿉니다.</p></div><div class="steps"><div class="step" data-img="0"><p class="lead">광학 검토보고서를 많이 쓰다 보니 고객에게 &quot;영상이 잘 보인다&quot;보다 &quot;이 광학계로 이렇게 검사된다&quot;를 보여 줄 때 수주 확률이 높다는 걸 알게 됐습니다. 그래서 광학 엔지니어가 검사 장면을 직접 꾸미는 도구를 만들었고, V3에서는 전처리 조합과 원 지름 측정까지 한 화면에서 끝내도록 넓혔습니다.</p><img class="mob" src="img/iv3_workspace.jpg" alt="ImageViewer V3 메인 작업대. 왼쪽 알고리즘 목록, 가운데 사각 ROI가 그려진 영상, 아래 처리 스택, 오른쪽 파라미터" loading="lazy"><span class="mcap">V3 메인 작업대. 왼쪽 알고리즘을 영상의 ROI에 끌어 놓으면 그 영역의 처리 순서가 아래에 쌓이고, 노드를 눌러 오른쪽에서 값을 바꿉니다.</span></div><div class="step" data-img="0"><h4>문제</h4><ul><li>ImageJ로도 Threshold·Gray 그래프·측정은 되지만 화면이 보고서용으로 쓰기엔 전문성과 시인성이 부족</li><li>홀·핀 같은 원형 대상의 지름 편차를 한눈에 보여 줄 방법이 마땅치 않음</li></ul></div><div class="step" data-img="2"><h4>내 역할</h4><p>필요한 기능과 화면 동선 정의, 현장 사례를 기준으로 전처리 프리셋 8종 구성(외곽선 찾기, 불균일 조명 위 검은 인쇄, 조명 경사 위 어두운 결함 등), 실제 영상으로 측정값·이진화 결과 검증</p><img class="mob" src="img/iv3_preset.jpg" alt="전처리 검토 창. 외곽선 찾기 프리셋의 원본과 처리 결과 비교" loading="lazy"><span class="mcap">프리셋 검토 창. 외곽선 찾기·불균일 조명 인쇄·저대비 경계 같은 목적별 조합을 원본과 나란히 보고, 비교 PNG로 바로 저장합니다.</span></div><div class="step" data-img="1"><h4>AI 활용</h4><p>코딩 에이전트로 구현. 작업대·프리셋·지름 측정 화면을 자동 캡처하는 회귀 시험으로 고칠 때마다 확인하고, 빨라진 SIMD 임계값 처리는 기존 계산과 결과를 대조</p><img class="mob" src="img/iv3_diameter.jpg" alt="원 검출·지름 측정. 36방향 지름과 각도별 지름 표" loading="lazy"><span class="mcap">원 검출·지름. 피팅 중심을 지나는 지름을 36방향(4–720 설정)으로 재고 평균·최소·최대·표준편차와 원형도, 각도별 값을 표와 CSV로 냅니다.</span></div><div class="step" data-img="1"><h4>결과</h4><ul><li><strong>V2는 광학 검토보고서 제작에 실제 사용 중</strong>, 고객 반응 좋음</li><li>광학계 데모 구성 하루 만에 검사 콘셉트 결과까지 보고서로 전달</li><li>V3: 원본·결과·검토 범위·단계별 설정을 보고서 PNG 한 장으로 저장</li><li>V3: 원 지름 평균·최소·최대·표준편차와 각도별 CSV(mm 환산 포함)</li><li>V3는 내부 평가 단계</li></ul></div></div></div>
- <div class="more"></div></div></section><section class="chap" id="p2"><div class="w">
- <div class="cht" data-rv><span class="pill">2026.10 – 진행 중 · v1.1.0</span><h2>NodeVision SW</h2><p class="tg">코딩 없이 노드를 이어 만드는 머신비전 검사 프로그램</p><div class="stk"><span>C# .NET 8</span><span>WPF</span><span>OpenCvSharp 4.10</span><span>PLC · Modbus · MC · TCP</span><span>ECDSA 서명 라이선스</span><span>설치 파일 배포</span></div></div>
- <div class="scr"><div class="frame"><div class="fr"><div class="st"><img src="img/nv_designer.jpg" alt="NodeVision Designer. 회전된 부품 영상과 검출 오버레이, 아래에 Image Input, Part Pattern, Top/Bottom/Left edge, Height, Corner 노드 그래프" loading="lazy" data-cap="Designer. 부품이 돌아가도 Part Pattern의 좌표(Pose)를 따라 Find Line 영역이 함께 움직이고 Height 노드가 두 직선 사이 거리를 mm로 판정합니다. 전체 판정 OK, 40.2 ms." class=on><img src="img/nv_runtime.jpg" alt="NodeVision Runtime. 큰 OK 판정, 택트 15.8 ms, 판정값별 마진 게이지와 노드별 결과 표" loading="lazy" data-cap="Runtime 작업자 화면. 택트 15.8 ms, 판정값마다 여유가 얼마나 남았는지 막대로 보여 줍니다."><img src="img/nv_align.jpg" alt="4캠 얼라인 플로우. Cam1~4가 각각 마크를 찾고 4캠 얼라인 노드가 X, Y, T 보정량을 계산" loading="lazy" data-cap="4캠 얼라인. 카메라 4대가 찾은 마크로 스테이지 보정량(X −0.1200 mm, Y 0.0800 mm, θ −0.0201°)을 계산합니다. 얼라이너 셋업 경험을 그대로 옮겼습니다."></div></div><p class="fcap">Designer. 부품이 돌아가도 Part Pattern의 좌표(Pose)를 따라 Find Line 영역이 함께 움직이고 Height 노드가 두 직선 사이 거리를 mm로 판정합니다. 전체 판정 OK, 40.2 ms.</p></div><div class="steps"><div class="step" data-img="0"><p class="lead">패턴 찾기 → 좌표 따라가기 → 직선 찾기 → 치수 판정을 선으로 이으면 검사 레시피가 됩니다. 엔지니어가 쓰는 Designer와 작업자가 쓰는 Runtime으로 나눴습니다.</p><img class="mob" src="img/nv_designer.jpg" alt="NodeVision Designer. 회전된 부품 영상과 검출 오버레이, 아래에 Image Input, Part Pattern, Top/Bottom/Left edge, Height, Corner 노드 그래프" loading="lazy"><span class="mcap">Designer. 부품이 돌아가도 Part Pattern의 좌표(Pose)를 따라 Find Line 영역이 함께 움직이고 Height 노드가 두 직선 사이 거리를 mm로 판정합니다. 전체 판정 OK, 40.2 ms.</span></div><div class="step" data-img="0"><h4>문제</h4><ul><li>상용 비전 툴은 1식당 250만 원(VisionPro)~500만 원(HALCON Runtime)</li><li>알고리즘을 직접 다듬을 수 있으면 원가 절감 여지</li><li>AI 에이전트 발전 속도를 볼 때 지금부터 대비가 필요</li></ul></div><div class="step" data-img="1"><h4>내 역할</h4><p>검사 흐름·화면 설계, 알고리즘 방식 선정, 정확도 시험 설계, 매뉴얼과 실습 교재 기획</p><img class="mob" src="img/nv_runtime.jpg" alt="NodeVision Runtime. 큰 OK 판정, 택트 15.8 ms, 판정값별 마진 게이지와 노드별 결과 표" loading="lazy"><span class="mcap">Runtime 작업자 화면. 택트 15.8 ms, 판정값마다 여유가 얼마나 남았는지 막대로 보여 줍니다.</span></div><div class="step" data-img="2"><h4>AI 활용</h4><p>Codex·Claude로 구현하고 기능별 인계 문서 작성. 1.1.0은 현업 불만 25건과 상용 툴 화면 패턴 18건을 조사해 개선 항목 9개를 정함</p><img class="mob" src="img/nv_align.jpg" alt="4캠 얼라인 플로우. Cam1~4가 각각 마크를 찾고 4캠 얼라인 노드가 X, Y, T 보정량을 계산" loading="lazy"><span class="mcap">4캠 얼라인. 카메라 4대가 찾은 마크로 스테이지 보정량(X −0.1200 mm, Y 0.0800 mm, θ −0.0201°)을 계산합니다. 얼라이너 셋업 경험을 그대로 옮겼습니다.</span></div><div class="step" data-img="0"><h4>결과</h4><ul><li>32개 노드, 설치 파일, 사용자·실습 매뉴얼까지 갖춘 1.1.0</li><li>현업 고객이 요청하는 기능을 계속 추가하는 중</li><li>현장 적용 검증은 아직</li></ul></div></div></div>
- <div class="more"><div class="bx" data-rv style="--d:0.0s"><h4>검사 알고리즘</h4><ul><li>형상(에지 방향) 매칭 + NCC, 회전·스케일·다중 검출</li><li>캘리퍼 Find Line: 가우시안 미분, 서브픽셀, RANSAC + TLS</li><li>Blob, 바코드·2D 코드, 렌즈 왜곡 보정</li></ul></div><div class="bx" data-rv style="--d:0.08s"><h4>현장에서 겪은 문제를 기능으로</h4><ul><li>NG 사유를 한 줄 문장으로: "Height 100.1553 mm, 허용 99.9–100.15"</li><li>OK여도 한계 10% 안이면 "OK · 경계"로 미리 경고</li><li>기준 영상과 비교해 조명 열화·위치 틀어짐을 먼저 의심하게</li><li>작업자 티칭 범위 제한으로 검사를 사실상 끄는 일 방지</li></ul></div><div class="bx" data-rv style="--d:0.16s"><h4>설비 연동</h4><ul><li>PLC I/O, Modbus, 미쓰비시 MC, TCP 트리거, 핫폴더</li><li>4캠 얼라인(XYθ · UVW), 스테이지·회전중심 캘리브레이션</li><li>결과 CSV, NG 영상과 사유 JSON 자동 저장</li></ul></div><div class="bx tbl" data-rv><table>
-<caption>정확도 검증: 합성 영상 640×480, 정답 좌표 대비, 조건별 10회</caption>
-<thead><tr><th>조건</th><th>위치 오차 평균</th><th>각도 오차 평균</th></tr></thead>
-<tbody>
-<tr><td>패턴 매칭 · 회전 ±30°, 노이즈 σ4</td><td class="n">0.047 px</td><td class="n">0.006°</td></tr>
-<tr><td>패턴 매칭 · 전 회전 360°</td><td class="n">0.048 px</td><td class="n">0.009°</td></tr>
-<tr><td>패턴 매칭 · 조명 이득 0.5 + 오프셋 60</td><td class="n">0.046 px</td><td class="n">0.012°</td></tr>
-<tr><td>패턴 매칭 · 가림 26% + 방해 원 12개</td><td class="n">0.043 px (10/10 검출)</td><td class="n">0.017°</td></tr>
-<tr><td>Find Line · 노이즈 + 방해 원</td><td class="n">0.029 px</td><td class="n">0.0047°</td></tr>
-</tbody>
-</table></div></div></div></section><section class="chap dark" id="p3"><div class="w">
- <div class="cht" data-rv><span class="pill">2026.09–10</span><h2>VisionForge AI</h2><p class="tg">라벨링부터 학습, C++ 추론 엔진까지 직접 돌리는 딥러닝 검사</p><div class="stk"><span>PyTorch U-Net</span><span>ONNX Runtime</span><span>C++ 엔진 DLL</span><span>WPF Studio · Labeler</span><span>Segmentation · Classification</span></div></div>
- <div class="scr"><div class="frame"><div class="fr"><div class="st"><img src="img/vf_test.jpg" alt="VisionForge 학습망 테스트 화면. 합성 영상에서 스크래치 2개와 찍힘 1개를 blob으로 검출하고 클래스, 면적, 중심, 점수를 표로 표시" loading="lazy" data-cap="학습망 테스트 화면(실제 실행 캡처). C++ 엔진이 영상을 타일 121개로 나눠 판정하고 결함 blob 3개를 클래스·면적·점수와 함께 표시합니다. 전처리 3.46 ms · 추론 7.11 ms · 후처리 1.94 ms. 공개용으로 합성 영상과 예시 패키지를 썼습니다." class=on></div></div><p class="fcap">학습망 테스트 화면(실제 실행 캡처). C++ 엔진이 영상을 타일 121개로 나눠 판정하고 결함 blob 3개를 클래스·면적·점수와 함께 표시합니다. 전처리 3.46 ms · 추론 7.11 ms · 후처리 1.94 ms. 공개용으로 합성 영상과 예시 패키지를 썼습니다.</p></div><div class="steps"><div class="step" data-img="0"><p class="lead">상용 AI 라이선스를 들이기 전에, 이 검사에 AI가 통할지 먼저 확인하는 선검토용 도구입니다. 이차전지·수소전지 AI 외관검사에서 학습망을 관리한 경험으로 라벨링 → 학습 → 판정 전 과정을 직접 구성했습니다.</p><img class="mob" src="img/vf_test.jpg" alt="VisionForge 학습망 테스트 화면. 합성 영상에서 스크래치 2개와 찍힘 1개를 blob으로 검출하고 클래스, 면적, 중심, 점수를 표로 표시" loading="lazy"><span class="mcap">학습망 테스트 화면(실제 실행 캡처). C++ 엔진이 영상을 타일 121개로 나눠 판정하고 결함 blob 3개를 클래스·면적·점수와 함께 표시합니다. 전처리 3.46 ms · 추론 7.11 ms · 후처리 1.94 ms. 공개용으로 합성 영상과 예시 패키지를 썼습니다.</span></div><div class="step" data-img="0"><h4>문제</h4><ul><li>AI 검사 검토에는 상용 AI 툴 라이선스가 필요, 비용은 최대 약 1,000만 원</li><li>라이선스가 없는 회사·단계에서는 AI 적용 가능성을 미리 볼 방법이 없음</li></ul></div><div class="step" data-img="0"><h4>내 역할</h4><p>현장 학습망 운영 경험으로 학습 규칙 정의: 누출 없는 분할, 과검출 위치 재학습, 부모 학습망에 이어 학습</p></div><div class="step" data-img="0"><h4>AI 활용</h4><p>코딩 에이전트로 학습 파이프라인·C++ 엔진·Studio UI 구현. 엔진 결과를 Python 기준과 자동 비교해 검증</p></div><div class="step" data-img="0"><h4>결과</h4><ul><li>CPU만으로 27장 학습 14.5분</li><li>엔진 결과 27/27 일치(확률 최대 차이 0.0007)</li><li>현장 적용 검증은 아직</li></ul></div></div></div>
- <div class="more"><div class="pipe"><div data-rv style="--d:0.0s"><small>Labeler</small><b>결함 칠하기</b><p>클래스별 라벨, 제외 영역, OK 영상은 전부 배경</p></div><div data-rv style="--d:0.07s"><small>vftrain</small><b>U-Net 학습</b><p>같은 원본에서 잘린 영상은 한쪽에만 두어 검증 누출 방지</p></div><div data-rv style="--d:0.14s"><small>export</small><b>.vfpkg 패키지</b><p>ONNX + 정규화·임계값 manifest</p></div><div data-rv style="--d:0.21000000000000002s"><small>verify</small><b>엔진 일치 검증</b><p>Python 결과와 C++ 엔진 결과를 영상마다 비교</p></div><div data-rv style="--d:0.28s"><small>NodeVision</small><b>AI Inspect 노드</b><p>패턴 좌표에 맞춰 잘라 판정, 결함 blob 표시</p></div></div><div class="bx" data-rv style="--d:0.0s"><h4>과검출을 학습으로 돌려주기</h4><ul><li>테스트 화면에서 "양품 맞음"으로 확인한 위치를 기록</li><li>재학습 때 그 둘레를 약 50% 확률로 집중 샘플링, 손실 3배</li></ul></div><div class="bx" data-rv style="--d:0.08s"><h4>현장 영상 그대로</h4><ul><li>8192×2000 같은 라인스캔 원본도 타일로 나눠 판정</li><li>영상 크기가 섞여도 학습 가능, 줄이지 않고 같은 해상도로</li></ul></div><div class="bx" data-rv style="--d:0.16s"><h4>이어 학습</h4><ul><li>학습에 쓴 영상과 라벨을 사본으로 보관</li><li>현장 영상이 지워져도 부모 학습망에 새 라벨만 더해 재학습</li></ul></div></div></div></section>
+
+<section class="sec" id="tools" style="padding-top:0"><div class="w">
+ <div class="sh" data-rv><h2>판단을 빠르게 하려고 도구도 만듭니다</h2><p>코드는 AI 에이전트가 씁니다. 저는 무엇을 만들지 정하고, 현장 기준으로 결과가 맞는지 검증합니다. 육아휴직 기간(2026년 9–11월)에 만들었습니다.</p></div>
+ <article class="tool" data-rv><div><img src="img/iv_profile.jpg" alt="선 위 밝기 프로파일. Gray·R·G·B 곡선과 커서 위치 값" loading="lazy"><p class="cap">선 위 밝기 프로파일. ELB 개조 때 Blue 채널을 고른 판단을 이 화면에서 합니다.</p></div>
+  <div><h3>ImageViewer</h3><p class="one">광학 검토보고서용 영상 분석 도구</p><dl class="rows">
+   <dt>현장 문제</dt><dd>고객에게 "영상이 잘 보인다"보다 "이 광학계로 이렇게 검사된다"를 보여 줄 때 수주가 잘 됨. ImageJ 화면은 보고서에 쓰기엔 시인성이 부족</dd>
+   <dt>내 판단</dt><dd>광학 엔지니어가 검사 장면을 직접 꾸밀 수 있어야 함. 측정·밝기 프로파일·이진화, 목적별 전처리 조합을 한 화면에</dd>
+   <dt>AI에 시킨 것</dt><dd>기능 구현, 고칠 때마다 화면을 자동 캡처해 비교하는 시험</dd>
+   <dt>검증 결과</dt><dd class="res">광학 검토보고서 제작에 실제 사용 중. 데모 구성 하루 만에 검사 콘셉트 보고서까지 전달</dd></dl>
+   <p class="note">V3(내부 평가 단계): 원 지름 다방향 측정, 원본·결과·설정을 보고서 한 장으로 저장</p></div></article>
+ <article class="tool" data-rv><div><img src="img/nv_runtime.jpg" alt="NodeVision Runtime 작업자 화면. 큰 OK 판정과 판정값별 여유 막대" loading="lazy"><p class="cap">작업자 화면. 판정값마다 여유가 얼마나 남았는지 막대로 보여 줍니다.</p></div>
+  <div><h3>NodeVision</h3><p class="one">코딩 없이 검사 레시피를 만드는 검사 프로그램</p><dl class="rows">
+   <dt>현장 문제</dt><dd>상용 비전 툴은 1식 250만~500만 원. 현장에서는 조명·위치 변동으로 인한 과검출, 작업자 공차 남용, 레시피 실수가 반복</dd>
+   <dt>내 판단</dt><dd>현장 실수를 막는 기능이 먼저: 기준 영상 비교, 티칭 범위 제한, 레시피 이력 기록, NG 사유를 한 줄 문장으로</dd>
+   <dt>AI에 시킨 것</dt><dd>검사 기능과 엔지니어용·작업자용 화면 구현. 현업 불만 25건과 상용 툴 화면 18건을 조사해 개선 항목 9개를 정함</dd>
+   <dt>검증 결과</dt><dd class="res">정답 좌표를 아는 합성 영상으로 조건별 10회 시험, 패턴 위치 오차 평균 0.05 px 이하</dd></dl>
+   <p class="note">현장 적용 검증은 아직입니다.</p></div></article>
+ <article class="tool" data-rv><div><img src="img/vf_test.jpg" alt="AI 검사 테스트 화면. 합성 영상에서 스크래치와 찍힘 결함을 찾아 표시" loading="lazy"><p class="cap">학습한 모델로 결함을 판정한 화면. 공개용으로 합성 영상을 썼습니다.</p></div>
+  <div><h3>VisionForge AI</h3><p class="one">상용 AI 라이선스 도입 전 선검토 도구</p><dl class="rows">
+   <dt>현장 문제</dt><dd>AI 검사를 검토하려면 상용 라이선스(최대 약 1,000만 원)가 필요해, 도입 전에 가능성을 볼 방법이 없음</dd>
+   <dt>내 판단</dt><dd>이차전지·수소전지 AI 외관검사에서 학습망을 운영한 경험으로 학습 규칙을 정함: 같은 원본에서 나온 영상은 학습·검증 한쪽에만, 과검출 위치는 재학습 때 집중, 기존 학습망에 이어서 학습</dd>
+   <dt>AI에 시킨 것</dt><dd>라벨링·학습·판정 프로그램 구현, 결과 자동 비교</dd>
+   <dt>검증 결과</dt><dd class="res">CPU만으로 27장 학습 14.5분, 판정 결과 27장 모두 기준과 일치</dd></dl>
+   <p class="note">현장 적용 검증은 아직입니다.</p></div></article>
+ <div class="bento" style="margin-top:24px"><div class="bx s4 dk" data-rv><p class="q">AI가 코드를 써 준다고 누구나 이런 프로그램을 만들지는 못합니다. 무엇을 만들지 분명하게 지시하고, 어느 과정에서 문제가 가장 많이 생기는지 겪어 본 사람이 알려 줘야 AI도 제대로 일합니다.</p></div><div class="bx s2" data-rv><h3 style="font-size:19px">AI 에이전트와 나눈 역할</h3><ul class="ex"><li><span>제가 정하는 것</span><b>무엇을 만들지, 현장에 맞는 방식, 결과가 맞는지</b></li><li><span>에이전트가 하는 것</span><b>코드 작성, 시험 실행, 문서 초안</b></li><li><span>SW 팀과는</span><b>요구사항을 동작하는 시제품으로 전달</b></li></ul></div></div>
+</div></section>
+
 <section class="sec" id="base"><div class="w">
- <div class="sh" data-rv><h2>이 도구는 9년 동안 현장에서 겪은 일에서 나왔습니다</h2><p>자세한 내용은 제출한 경력기술서에 있습니다. 여기에는 위 프로젝트와 이어지는 부분만 추렸습니다.</p></div>
- <div class="spec"><div class="bx" data-rv style="--d:0.0s"><h4>Camera</h4><span class="v">Line 1K–32K · TDI/CIS · Area Color/Mono/NIR/SWIR</span></div><div class="bx" data-rv style="--d:0.07s"><h4>Lens</h4><span class="v">Telecentric · Macro · 1–15× 전동 줌</span><p><strong>0.5 µm 분해능급</strong> 고배율 AOI와 얼라인 모듈 설계·셋업</p></div><div class="bx" data-rv style="--d:0.14s"><h4>Illumination</h4><span class="v">Coaxial · Dark Field · Oblique · Photometric Stereo</span><p>반사 조건에 따른 결함 가시화</p></div><div class="bx" data-rv style="--d:0.21000000000000002s"><h4>PoC</h4><p>분해능·FOV·WD 검토, 광학 조건별 검출력 문서화, <strong>연간 100억 규모</strong> 광학계 검토보고서</p></div></div>
- <div class="tl" data-scrub="view" data-rm="1"><ol><li data-rv><div class="wh">2025.04–현재</div><div class="co">신도기연<span>생산기술 · 대리</span></div><div class="wt">EHD 마이크로 디스펜서 ELB 핵심공정 달성, 잉크젯 도포공정</div></li><li data-rv><div class="wh">2022.03–2025.03</div><div class="co">더블유지에스<span>솔루션팀 · 매니저</span></div><div class="wt">이차전지·수소전지 AI 외관검사, Photomask AOI(1 µm 라인스캔), ELB 도포 개조</div></li><li data-rv><div class="wh">2019.04–2021.11</div><div class="co">동일솔루션<span>연구소 · 선임연구원</span></div><div class="wt">OLED Evaporator/ALD Aligner, MLCC 검사, 폴란드 이차전지 물류 PM·CS</div></li><li data-rv><div class="wh">2017.09–2019.03</div><div class="co">엔엠시스코<span>SW/시스템 · 주임</span></div><div class="wt">Align·Laser Cutting·Sputter Aligner 비전 프로그램 개발·셋업</div></li></ol></div>
-</div>
- <div class="wins"><div class="bx"><h4>ELB 도포액 검출 광학계 개조</h4><p>동축 차영상 방식의 과검출을 DF Red Ring 조명과 Blue 채널 분리로 해결. <span class="r">10개 양산라인 셋업, 이후 경쟁사 라인도 같은 콘셉트 채택</span></p></div><div class="bx"><h4>0.5 µm Wafer Bonding 얼라인</h4><p>좁은 공간에 1–15× 전동 줌 광학계 8개 배치, 줌마다 움직이는 광축 중심을 마스터 Photomask로 보정. <span class="r">8축 배치안 확보</span></p></div><div class="bx"><h4>레이저–카메라 좌표 오프셋</h4><p>오프셋을 시각화해 술통형 렌즈 왜곡을 찾고 레이저로 체커보드를 그려 캘리브레이션. <span class="r">좌표 오프셋 해결</span></p></div><div class="bx"><h4>폴란드 이차전지 물류 프로젝트</h4><p>셋업·PM과 함께 영어·폴란드어·우크라이나어 설비 매뉴얼 500쪽을 현지 인력과 직접 제작. <span class="r">외부 견적 대비 비용 70% 절감</span></p></div></div>
-</section>
+ <div class="sh" data-rv><h2>9년 동안 다룬 광학계</h2><p>회사별 경력은 제출한 경력기술서에 있습니다.</p></div>
+ <div class="spec"><div class="bx" data-rv><h4>Camera</h4><span class="v">Line(1–4 Line) · TDI · CIS · Area Mono/Color/NIR/SWIR</span></div><div class="bx" data-rv><h4>Lens</h4><span class="v">Telecentric · Macro · 1–15× 전동 줌</span><p><strong>0.5 µm 분해능급</strong> 고배율 AOI와 얼라인 모듈 설계·셋업</p></div><div class="bx" data-rv><h4>Illumination</h4><span class="v">Coaxial · Dark Field · Oblique · Photometric Stereo</span><p>반사 조건에 따른 결함 가시화</p></div><div class="bx" data-rv><h4>PoC</h4><p>분해능·FOV·WD 검토, 광학 조건별 검출력 문서화, <strong>연간 100억 규모</strong> 광학계 검토보고서</p></div></div>
+</div></section>
 <footer class="end" id="contact"><div class="w">
  
- <h2 data-rv>광학계 검토와 PoC, 그리고 그 일을 더 빠르게 만드는 도구</h2>
+ <h2 data-rv>광학계 검토와 PoC, 그리고 그 판단을 빠르게 하는 도구</h2>
  <a class="mail" href="mailto:Leecornell0131@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Leecornell0131@gmail.com</a>
  <button class="copy" type="button" data-copy="Leecornell0131@gmail.com">주소 복사</button>
  <div class="certs"><div data-rv style="--d:0.0s"><b>정보처리기사</b><span>2015.10</span><small>한국산업인력공단</small></div><div data-rv style="--d:0.06s"><b>컴퓨터 교원자격증</b><span>2015.02</span><small>목원대학교</small></div><div data-rv style="--d:0.12s"><b>OPIc 영어</b><span>IM2</span><small>해외 엔지니어와 기술 소통</small></div><div data-rv style="--d:0.18s"><b>학력</b><span>2009–2015</span><small>목원대학교 컴퓨터교육과</small></div><div data-rv style="--d:0.24s"><b>해외 프로젝트 경험</b><small>중국 · 베트남 · 태국 · 폴란드 · 인도</small></div></div>

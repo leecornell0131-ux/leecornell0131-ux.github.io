@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="머신비전 광학 엔지니어 이태우의 현장 판단 사례와, 그 판단을 빠르게 하려고 만든 도구">
+<title>이태우 · 머신비전 광학 엔지니어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#F5F6F8;--card:#fff;--ink:#14161B;--mute:#6B7280;--line:#E3E6EB;--navy:#0B1224;--navy2:#111B33;--on:#E8ECF5;--on2:#9AA6BF;
+--a1:#2F6BFF;--a2:#14C8FF;--a3:#7C5CFF;--grad:linear-gradient(100deg,var(--a1),var(--a2) 45%,var(--a3));
+--f:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--r:22px;--sh:0 1px 2px rgba(20,22,27,.04),0 18px 40px -20px rgba(20,22,27,.18);color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.7 var(--f);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:clip;letter-spacing:-.01em}
+img{max-width:100%;display:block}h1,h2,h3,h4,p{margin:0}ul{margin:0}a{color:inherit}
+.w{max-width:1180px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--a1);font-weight:600}
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 0 0 1px rgba(20,22,27,.06),0 10px 30px -12px rgba(20,22,27,.25);font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;padding:7px 14px;border-radius:999px;color:var(--mute);transition:.25s}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.me{font-weight:800;color:var(--ink)}
+/* hero */
+.hero{background:radial-gradient(60% 50% at 50% 0%,#1B2C5C 0%,transparent 70%),var(--navy);color:var(--on);position:relative;overflow:clip}
+.hero::before,.hero::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.38;pointer-events:none}
+.hero::before{background:var(--a1);left:-25vmax;top:10vh;animation:fl 16s ease-in-out infinite alternate}
+.hero::after{background:var(--a3);right:-25vmax;top:40vh;animation:fl 19s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(8vmax,-6vmax)}}
+.hero-in{position:relative;z-index:1;text-align:center;padding-top:150px}
+.hero .tag{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;color:var(--on2)}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:#3BE08C;box-shadow:0 0 12px #3BE08C}
+.hero h1{font-size:clamp(56px,10.5vw,150px);font-weight:850;letter-spacing:-.045em;line-height:1.02;margin-top:26px}
+.hero .role{max-width:30ch;margin:26px auto 0;font-size:clamp(19px,2.2vw,26px);font-weight:600;line-height:1.5;color:#fff}
+.hero .lede{max-width:56ch;margin:16px auto 0;color:var(--on2);font-size:16px}
+.stage{height:190vh;position:relative;z-index:1}
+.stage .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;perspective:1400px}
+.dev{width:min(1060px,92vw);border-radius:18px;padding:10px;background:linear-gradient(180deg,#2A344C,#151C2E);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(47,107,255,.55);
+ transform:rotateX(calc((1 - min(1,var(--p,0)*1.8)) * 32deg)) scale(calc(.78 + min(1,var(--p,0)*1.8) * .22)) translateY(calc((1 - min(1,var(--p,0)*1.8)) * 60px));transform-origin:50% 100%;will-change:transform}
+.dev img{border-radius:10px;width:100%}
+.dev-cap{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:13px;color:var(--on2);opacity:calc(min(1,var(--p,0)*2.5))}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-1px;padding-block:90px 40px}
+.stat{background:var(--card);border-radius:var(--r);padding:28px 26px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:clamp(40px,4.6vw,62px);font-weight:850;letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.stat b small{font-size:.42em;margin-left:4px;font-weight:700}
+.stat .lb{display:block;margin-top:8px;color:var(--mute);font-size:14.5px}
+/* section heads */
+.sec{padding-block:clamp(90px,11vw,150px)}
+.sh{text-align:center;max-width:820px;margin:0 auto clamp(44px,6vw,72px)}
+.sh h2{font-size:clamp(30px,4.4vw,56px);font-weight:820;letter-spacing:-.04em;line-height:1.18;margin-top:14px}
+.sh p{margin-top:18px;color:var(--mute);font-size:17px}
+/* reveal */
+.js [data-rv]{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js [data-rv].in{opacity:1;transform:none}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bx{position:relative;background:var(--card);border-radius:var(--r);padding:30px 28px;box-shadow:var(--sh);overflow:hidden;isolation:isolate}
+.bx::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,-999px) var(--my,-999px),rgba(47,107,255,.10),transparent 60%);z-index:-1;pointer-events:none}
+.bx.s2{grid-column:span 2}.bx.s3{grid-column:span 3}.bx.s4{grid-column:span 4}.bx.s6{grid-column:span 6}
+.bx .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-family:var(--mono)}
+.bx h3{font-size:23px;font-weight:800;letter-spacing:-.03em;margin-top:18px}
+.bx ul{padding-left:18px;margin-top:12px}.bx li{padding:4px 0;color:#3A3F4A;font-size:15.5px}.bx li::marker{color:var(--a1)}
+.bx .ev{margin-top:16px;font-size:13px;color:var(--mute);font-family:var(--mono)}
+.bx.dk{background:var(--navy);color:#fff}
+.bx.dk .q{font-size:clamp(22px,2.4vw,30px);font-weight:750;line-height:1.5;letter-spacing:-.03em}
+.ex{list-style:none;padding:0!important;margin-top:6px!important}
+.ex li{display:flex;flex-direction:column;padding:12px 0!important;border-bottom:1px solid var(--line)}
+.ex li:last-child{border:0}
+.ex li span{color:var(--mute);font-size:14px}.ex li b{font-size:16px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.how div{padding-top:14px;border-top:2px solid var(--ink)}
+.how b{display:block;font-size:14px;color:var(--a1);margin-bottom:6px}
+.how p{font-size:15px;color:#3A3F4A}
+/* map */
+.map{display:grid;grid-template-columns:1fr 70px 1.15fr 70px 1fr;align-items:center;margin-bottom:clamp(70px,9vw,120px)}
+.mc{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--sh);text-align:left}
+.mc.mid{background:var(--navy);color:#fff;box-shadow:0 30px 60px -30px rgba(47,107,255,.6)}
+.mc small{font-family:var(--mono);font-size:12px;color:var(--a1)}.mc.mid small{color:var(--a2)}
+.mc b{display:block;font-size:21px;font-weight:800;margin-top:6px;letter-spacing:-.03em}
+.mc p{font-size:14px;color:var(--mute);margin-top:6px}.mc.mid p{color:var(--on2)}
+.conn{position:relative;height:2px;background:var(--line);overflow:hidden}
+.conn::after{content:"";position:absolute;inset:0;background:var(--grad);transform:translateX(-100%);animation:run 2.2s linear infinite}
+.conn.r::after{animation-direction:reverse}
+.conn span{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--mute);white-space:nowrap}
+@keyframes run{to{transform:translateX(100%)}}
+/* chapter */
+.chap{padding-block:clamp(70px,9vw,120px) 30px}
+.chap.dark{background:var(--navy);color:var(--on)}
+.cht{text-align:center;max-width:860px;margin:0 auto 54px}
+.cht .pill{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12.5px;padding:5px 12px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.dark .cht .pill{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cht .pill b{color:var(--a1)}.dark .cht .pill b{color:var(--a2)}
+.cht h2{font-size:clamp(40px,7vw,92px);font-weight:850;letter-spacing:-.05em;line-height:1.02;margin-top:18px}
+.cht .tg{font-size:clamp(18px,2vw,23px);font-weight:650;margin-top:16px;letter-spacing:-.02em}
+.cht .stk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:20px}
+.cht .stk span{font-size:12.5px;padding:4px 11px;border-radius:999px;background:rgba(47,107,255,.09);color:var(--a1);font-weight:600}
+.dark .cht .stk span{background:rgba(20,200,255,.12);color:var(--a2)}
+.scr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.frame{position:sticky;top:88px;align-self:start}
+.fr{position:relative;border-radius:16px;padding:8px;background:linear-gradient(180deg,#2A344C,#151C2E);box-shadow:0 40px 80px -40px rgba(20,22,27,.55)}
+.fr .st{display:grid}
+.fr img{grid-area:1/1;width:100%;border-radius:10px;opacity:0;transform:scale(1.03);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.fr img.on{opacity:1;transform:none}
+.fcap{margin-top:12px;font-size:13.5px;color:var(--mute);min-height:4.2em;transition:opacity .4s}
+.dark .fcap{color:var(--on2)}
+.steps{padding-block:6vh 24vh}
+.step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+.step.on{opacity:1}
+.step .k{font-family:var(--mono);font-size:12.5px;color:var(--a1);font-weight:600;letter-spacing:.06em}.dark .step .k{color:var(--a2)}
+.step h4{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:6px 0 12px}
+.step p,.step li{font-size:16.5px}
+.step ul{padding-left:18px}.step li{padding:3px 0}
+.step .lead{font-size:20px;font-weight:600;line-height:1.6;letter-spacing:-.02em}
+.step img.mob{display:none}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:clamp(60px,8vw,100px)}
+.more .bx h4{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.dark .bx{background:var(--navy2);color:var(--on);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dark .bx li{color:var(--on2)}
+.tbl{grid-column:1/-1;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.tbl caption{text-align:left;font-weight:800;font-size:18px;padding-bottom:14px;letter-spacing:-.02em}
+.tbl th,.tbl td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+.tbl thead th{font-size:13px;color:var(--mute);font-weight:500}
+.tbl td.n{font-family:var(--mono);font-size:14px;font-weight:600;white-space:nowrap}
+.tbl td.n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pipe{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.pipe>div{background:var(--navy2);border-radius:18px;padding:20px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);position:relative}
+.pipe>div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--a2);font-weight:800;z-index:1}
+.pipe small{font-family:var(--mono);font-size:12px;color:var(--a2)}.pipe b{display:block;font-size:16px;margin-top:6px}.pipe p{font-size:13.5px;color:var(--on2);margin-top:6px}
+/* base */
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.spec .bx h4{font-size:20px;font-weight:800}
+.spec .v{display:block;margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--a1);line-height:1.7}
+.spec p{margin-top:10px;font-size:14.5px;color:#3A3F4A}
+.tl{position:relative;margin:clamp(60px,8vw,100px) auto 0;max-width:860px;padding-left:36px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--grad);transform-origin:top;transform:scaleY(var(--p,1))}
+.tl li{list-style:none;position:relative;padding:0 0 38px}
+.tl li::before{content:"";position:absolute;left:-34px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--a1);z-index:1}
+.tl ol{padding:0;margin:0}
+.tl .wh{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.tl .co{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.tl .co span{font-size:14px;color:var(--mute);font-weight:500;margin-left:8px}
+.tl .wt{color:#3A3F4A;margin-top:4px}
+.wins{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(16px,3vw) 30px;margin-top:clamp(50px,7vw,90px);scrollbar-width:thin}
+.wins .bx{flex:0 0 min(420px,84vw);scroll-snap-align:start}
+.wins h4{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.wins p{margin-top:10px;font-size:15px;color:#3A3F4A}
+.wins .r{display:block;margin-top:14px;font-weight:700;color:var(--a1)}
+.hint{text-align:center;font-size:13px;color:var(--mute)}
+/* end */
+.end{background:radial-gradient(50% 60% at 50% 100%,#1B2C5C,transparent 70%),var(--navy);color:var(--on);text-align:center;padding-block:clamp(100px,13vw,170px) 50px}
+.end h2{font-size:clamp(32px,5.6vw,72px);font-weight:850;letter-spacing:-.045em;line-height:1.15;max-width:18ch;margin:18px auto 0}
+.mail{display:inline-flex;gap:12px;align-items:center;margin-top:40px;padding:16px 28px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(16px,2vw,20px);box-shadow:0 20px 50px -20px rgba(47,107,255,.8);transition:transform .25s}
+.mail:hover{transform:translateY(-3px)}
+.copy{display:block;margin:14px auto 0;background:none;border:0;color:var(--on2);font:500 13.5px var(--f);cursor:pointer}
+.certs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:70px;text-align:left}
+.certs div{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.certs b{display:block;font-size:15px}.certs span{display:block;font-family:var(--mono);font-size:12.5px;color:var(--a2);margin-top:4px}.certs small{display:block;font-size:12.5px;color:var(--on2);margin-top:4px}
+.side{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:40px auto 0;max-width:640px;text-align:left;padding:22px 26px;border-radius:20px;text-decoration:none;background:linear-gradient(120deg,rgba(47,107,255,.22),rgba(124,92,255,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:transform .25s}
+.side:hover{transform:translateY(-3px)}
+.side b{display:block;font-size:19px;color:#fff}.side span{font-size:14px;color:var(--on2)}.side i{font-style:normal;font-size:22px;color:#fff}
+.foot{margin-top:70px;font-size:12.5px;color:var(--on2);font-family:var(--mono)}
+@media (max-width:900px){
+ .nav{top:auto;bottom:14px;font-size:13px}.nav a{padding:7px 10px}.nav a.me{display:none}
+ .hero-in{padding-top:90px}
+ .stage{height:130vh}
+ .stats{grid-template-columns:1fr 1fr;gap:12px;padding-top:60px}.stat{padding:20px}
+ .bento{grid-template-columns:1fr}.bx.s2,.bx.s3,.bx.s4,.bx.s6{grid-column:auto}
+ .how{grid-template-columns:1fr 1fr}
+ .map{grid-template-columns:1fr;gap:0}.conn{width:2px;height:44px;margin-left:30px}.conn span{left:14px;top:50%;transform:translateY(-50%);text-align:left}
+ .conn::after{transform:translateY(-100%);animation-name:runv}
+ .scr{grid-template-columns:1fr}.frame{display:none}
+ .step{min-height:0;opacity:1;padding-block:24px;border-top:1px solid var(--line)}.dark .step{border-color:rgba(255,255,255,.1)}
+ .steps{padding-block:0 30px}
+ .step img.mob{display:block;border-radius:12px;margin-top:16px}
+ .step .mcap{display:block;font-size:13px;color:var(--mute);margin-top:8px}
+ .more,.spec,.certs{grid-template-columns:1fr}
+ .pipe{grid-template-columns:1fr}.pipe>div:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-14px;transform:translate(50%,50%)}
+}
+@keyframes runv{to{transform:translateY(100%)}}
+.step .mcap{display:none}
+@media (max-width:900px){.step .mcap{display:block}}
+.rm .hero::before,.rm .hero::after,.rm .conn::after{animation:none}.rm .stage{height:auto}.rm .stage .pin{position:static;height:auto;padding-block:60px}
+/* ===== v5: 영상 속 디자인 스킬(Taste Skill · Impeccable · Emil Kowalski) 원칙으로 다듬은 층 ===== */
+:root{--navy:#0E1116;--navy2:#161A21;--on:#E9ECF1;--on2:#A3ABB8;--a1:#2B63F0;--a2:#8DB1FF;--a3:#2B63F0;--grad:var(--a1);
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--r:16px;
+ --sh:0 1px 2px rgba(20,22,27,.05),0 8px 24px -12px rgba(20,22,27,.14)}
+/* 브라우저 기본 요소도 디자인에 맞춤 */
+::selection{background:rgba(43,99,240,.18);color:inherit}
+.dark ::selection,.hero ::selection,.end ::selection{background:rgba(141,177,255,.32)}
+html{scrollbar-color:#B9C0CC transparent;scrollbar-width:thin;caret-color:var(--a1)}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,.dark :focus-visible,.end :focus-visible{outline-color:var(--a2)}
+a{text-underline-offset:.22em;text-decoration-thickness:1px}
+.stat b,.tbl td.n,.tl .wh,.certs span,.cht .pill,.pipe small,.spec .v{font-variant-numeric:tabular-nums}
+/* 히어로: 보라·파랑 빛 번짐과 그라데이션 글자 제거, 단색 */
+.hero{background:var(--navy)}
+.hero::before,.hero::after{content:none}
+.hero h1{color:#fff;font-weight:800;letter-spacing:-.04em}
+.hero .tag{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.hero .tag i{box-shadow:none}
+.dev{background:#1C2029;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -40px rgba(0,0,0,.7)}
+.fr{background:#1C2029}
+/* 큰 숫자 카드 4개 → 선으로 나눈 사실 목록 */
+.stats{gap:0;padding-block:72px 24px}
+.stat{background:none;box-shadow:none;border-radius:0;padding:4px 24px 4px 0;border-top:1px solid var(--ink);padding-top:18px;margin-right:24px}
+.stat:last-child{margin-right:0}
+.stat b{font-weight:780;font-size:clamp(34px,3.8vw,52px);color:var(--ink)}
+/* 섹션 제목 위 작은 라벨(eyebrow) 제거 후 간격 */
+.sh h2{margin-top:0;font-weight:780;letter-spacing:-.035em}
+.cht h2{font-weight:800;letter-spacing:-.045em}
+/* 같은 모양 아이콘 카드 → 덜 '템플릿'스럽게 */
+.bx{box-shadow:none;border:1px solid var(--line)}
+.bx::after{content:none}
+.bx h3{margin-top:0}
+.bx.dk{border-color:transparent}
+.dark .bx{box-shadow:none;border:1px solid rgba(255,255,255,.09)}
+.eb{font-family:var(--f);text-transform:none;letter-spacing:-.01em;font-size:14px;font-weight:700;color:var(--mute)}
+.bx.dk .eb{color:var(--a2)!important}
+.mc{box-shadow:none;border:1px solid var(--line)}
+.mc.mid{box-shadow:none;border-color:transparent}
+.conn::after{background:var(--a1)}
+/* 칩·태그 */
+.cht .pill{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cht .pill b{color:var(--ink)}.dark .cht .pill b{color:#fff}
+.cht .stk span{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:#3A3F4A;font-weight:500}
+.dark .cht .stk span{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--on2)}
+/* 스크롤 단계: 번호 라벨 제거, 흐린 단계도 읽히게, 빈 공간 줄임 */
+.step{min-height:44vh;opacity:.38}
+.step h4{margin-top:0}
+.tbl td.n{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--a1)}
+.dark .tbl td.n{color:var(--a2)}
+.tl::after{background:var(--a1)}
+.pipe>div{box-shadow:none;border:1px solid rgba(255,255,255,.09)}
+/* 연락처 */
+.end{background:var(--navy)}
+.end h2{margin-top:0;font-weight:800}
+.mail{box-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 28px -14px rgba(0,0,0,.6)}
+.side{background:var(--navy2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.side i{display:grid;place-items:center}
+.certs div{background:none}
+/* 등장 효과: 모든 블록이 아래에서 떠오르던 것 → 짧은 페이드만, 히어로는 한 번 */
+.js [data-rv]{transform:none;transition:opacity .5s var(--ease-out)}
+.js .hero-in>*{animation:enter .7s var(--ease-out) both}
+.js .hero-in>:nth-child(2){animation-delay:.06s}.js .hero-in>:nth-child(3){animation-delay:.12s}.js .hero-in>:nth-child(4){animation-delay:.18s}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+/* 누르고 올리는 반응: 속성 지정, 강한 ease-out, 누를 때 살짝 눌림 */
+.nav a{transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.nav a:hover:not(.on){color:var(--ink)}
+.nav a:active{transform:scale(.97)}
+.mail,.side,.copy{transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),color .2s}
+.mail:hover,.side:hover{transform:translateY(-2px)}
+.mail:active,.side:active{transform:scale(.97)}
+.copy:hover{color:#fff}
+.wins .bx{transition:transform .2s var(--ease-out),border-color .2s}
+.wins .bx:hover{transform:translateY(-2px);border-color:#C9CFD8}
+.fr img{transition:opacity .45s var(--ease-out),transform .6s var(--ease-out)}
+@media (max-width:900px){.stats{gap:0 16px}.stat{margin-right:0;padding-right:0;margin-bottom:20px}.step{min-height:0;opacity:1}}
+@media (max-width:600px){.hero .tag{font-size:12px;padding:6px 12px;gap:8px}}
+@media (prefers-reduced-motion:reduce){.js .hero-in>*{animation:none}*{transition-duration:.01ms!important}}
+
+/* ===== v5 2차: 남은 AI 티 정리 ===== */
+/* 큰 숫자 카드 → 작게, 사실 나열 */
+.stat b{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.02em}
+.stat b small{font-size:.55em;font-weight:600}
+/* 모노 폰트는 표의 숫자에만 */
+.cht .pill,.mc small,.tl .wh,.foot,.certs span,.pipe small,.how b,.spec .v,.bx .ev,.step .k{font-family:var(--f);letter-spacing:0}
+.cht .pill{font-size:13.5px;color:var(--mute);box-shadow:none;padding:0}
+.dark .cht .pill{color:var(--on2);background:none;box-shadow:none}
+.pipe small{text-transform:none;font-size:13px;font-weight:600}
+/* 같은 크기 카드 3개 → 위 선만 있는 세 단 */
+.bento .bx.s2{border:0;border-top:1px solid var(--ink);border-radius:0;padding:20px 4px 0;background:none}
+.bx.dk{border-radius:12px}
+/* 흐르는 연결선 애니메이션 정지 */
+.conn::after{animation:none;transform:none;background:var(--line)}
+/* 가로 스크롤 카드 → 2열 격자 */
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;scroll-snap-type:none;max-width:1180px;margin-inline:auto;padding:10px max(16px,3vw) 30px}
+.wins .bx{flex:none}
+@media (max-width:900px){.wins{grid-template-columns:1fr}}
+/* 칩 모양 기술 스택 → 가운데점으로 이은 한 줄 */
+.cht .stk{gap:0;font-size:14px}
+.cht .stk span{box-shadow:none!important;padding:0;border-radius:0;font-size:14px;color:var(--mute)}
+.dark .cht .stk span{color:var(--on2)}
+.cht .stk span+span::before{content:"·";margin:0 8px;color:#B0B6C0}
+/* 등장 효과 줄이기: 스크롤 단계 흐림 완화 */
+@media (min-width:901px){.step{opacity:.5}}
+.spec .v{color:#3A3F4A}.tl li::before{border-color:var(--ink);border-width:2px;width:12px;height:12px;left:-32px;top:8px}.certs span{color:var(--on)}
+
+/* ===== v6: 엔지니어 판단 중심 ===== */
+.hero-in{padding-block:150px 120px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.12;letter-spacing:-.045em}
+.hero .role{max-width:34ch}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px}
+.case h3{font-size:22px;font-weight:780;letter-spacing:-.03em}
+.case .sub{color:var(--mute);font-size:14.5px;margin-top:4px}
+.rows{margin:18px 0 0;display:grid;grid-template-columns:72px 1fr;gap:10px 14px;font-size:15.5px}
+.rows dt{font-weight:700;color:var(--mute);font-size:14px;padding-top:2px}
+.rows dd{margin:0;color:#2A2E36}
+.rows dd.res{color:var(--ink);font-weight:700}
+.case.wide{grid-column:1/-1}
+.tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.tool:first-of-type{border-top:0}
+.tool img{border-radius:12px;border:1px solid var(--line);width:100%}
+.tool .cap{font-size:13.5px;color:var(--mute);margin-top:10px}
+.tool h3{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.035em}
+.tool .one{margin-top:6px;color:var(--mute);font-size:16px}
+.tool .rows{grid-template-columns:96px 1fr}
+.note{font-size:13.5px;color:var(--mute);margin-top:14px}
+@media (max-width:900px){.cases{grid-template-columns:1fr}.tool{grid-template-columns:1fr}.rows,.tool .rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:10px}.hero-in{padding-block:100px 80px}}
+</style></head>
+<body>
+<nav class="nav" aria-label="섹션"><a class="me" href="#top">이태우</a><a href="#cases">판단 사례</a><a href="#tools">도구</a><a href="#base">광학계</a><a href="#contact">연락처</a></nav>
+<header class="hero" id="top">
+ <div class="w hero-in">
+  <span class="tag"><i></i>이태우 · 머신비전 광학 엔지니어 · 경력 9년</span>
+  <h1>현장 문제를 정의하고<br>검증으로 답합니다</h1>
+  <p class="role">광학계 검토, 조명 선정, 검사 셋업을 9년 동안 해 왔습니다.</p>
+  <p class="lede">판단에 필요한 도구가 없으면 AI 에이전트에게 맡겨 만들고, 결과가 맞는지는 제가 검증합니다.</p>
+ </div>
+</header>
+<div class="w stats">
+<div class="stat" data-rv><b>9<small>년</small></b><span class="lb">라인스캔·에어리어·고배율 광학계 셋업</span></div>
+<div class="stat" data-rv><b>10<small>개 라인</small></b><span class="lb">ELB 도포액 검출 광학계 양산 셋업</span></div>
+<div class="stat" data-rv><b>0.5<small>µm</small></b><span class="lb">Wafer Bonding 얼라인 광학계</span></div>
+<div class="stat" data-rv><b>70<small>%</small></b><span class="lb">설비 매뉴얼 번역 비용 절감</span></div></div>
+
+<section class="sec" id="cases"><div class="w">
+ <div class="sh" data-rv><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다.</p></div>
+ <div class="cases">
+  <article class="case" data-rv><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><dl class="rows">
+   <dt>문제</dt><dd>도포 전후 영상을 빼서 도포면만 찾는 차연산 방식이었는데, 도포 영역에 굴곡이 있어 도포 후 그림자가 생기고 그 그림자까지 불량으로 잡힘</dd>
+   <dt>판단</dt><dd>알고리즘이 아니라 영상에서 그림자를 없애야 한다고 봄. 각도를 맞춘 Dark Field Ring 조명으로 바꾸고, 파장을 비교해 가장 잘 보인 Red를 선택. 채널 중 도포면 대비가 가장 뚜렷한 Blue 채널만 사용</dd>
+   <dt>결과</dt><dd class="res">검출률 99% (고객사 자재 문제 제외). 10개 양산라인 셋업, 이후 경쟁사 라인도 같은 콘셉트를 채택</dd></dl></article>
+  <article class="case" data-rv><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><dl class="rows">
+   <dt>문제</dt><dd>웨이퍼를 적층하는 공정이라 조금만 틀어져도 쇼트가 나서 100% 정렬이 필요함. 1–15× 전동 줌 광학계 8개. 배율을 올릴수록 FOV 중심이 한쪽으로 치우침</dd>
+   <dt>원인</dt><dd>CCD 센터, 렌즈 센터, 경통 센터가 조립상 일치하지 않는 줌 동심 문제. 치우침 양은 배율 구간마다, 카메라마다 다름</dd>
+   <dt>판단</dt><dd>미세 패턴을 새긴 Photomask를 마스터 지그로 쓰고, 1× 기준 센터링 뒤 배율별 XY 치우침을 측정해 카메라마다 개별 오프셋을 넣음. 고배율로 갈 때 스테이지 보정 이동이 따라가도록 보정 순서를 정의하고 SW 담당자에게 구현 요청</dd>
+   <dt>운영</dt><dd>0.5 µm 영역은 작은 진동에도 기구가 달라짐. 그래서 매 생산 전 마스터 지그로 다시 캘리브레이션하고, 저배율로 마크를 찾은 뒤 오프셋을 적용해 고배율 센터링</dd>
+   <dt>결과</dt><dd class="res">8축 배치안과 배율별 센터링 보정 절차 확보 (시양산 진행 중)</dd></dl></article>
+  <article class="case" data-rv><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p><dl class="rows">
+   <dt>문제</dt><dd>150×150 PCB 안 Stiffener 약 30개를 한 번에 찍어 좌표를 보정하는데, 레이저 가공 위치가 어긋남</dd>
+   <dt>판단</dt><dd>제품 위치별 오프셋을 엑셀에 정리해 보니 FOV 중심은 거의 0, 왼쪽으로 갈수록 마이너스, 오른쪽으로 갈수록 플러스로 커짐. 술통형 렌즈 왜곡이라고 판단하고 Calibration을 직접 찾아 공부 (2017년, 신입 때)</dd>
+   <dt>한 일</dt><dd>레이저로 Checker Board를 직접 그려 Calibration 패턴을 만들고 Lens Calibration 적용</dd>
+   <dt>결과</dt><dd class="res">좌표 오프셋 해결</dd></dl></article>
+  <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><dl class="rows">
+   <dt>문제</dt><dd>평평해야 할 소재에 생긴 요철·주름을 한 장의 영상으로는 강하게 드러내기 어려움</dd>
+   <dt>판단</dt><dd>방향이 다른 Dark Field 영상을 합성하면 요철이 강조되는 Photometric Stereo를 선택. 상하좌우 Dark Field 4개에 측정 검사용 동축 1개를 더해 라인스캔 1대로 1스캔 5영상을 얻도록 멀티스트로브 구성</dd>
+   <dt>설계</dt><dd>검출 대상이 100 µm 수준이라 광학계 해상도를 약 30 µm로 여유 있게 잡음</dd>
+   <dt>요령</dt><dd>Dark Field 4장 중 표현이 약한 영상은 동축 조명을 아주 약하게 같이 켜서 촬영. 합성 영상이 더 선명해짐</dd>
+   <dt>결과</dt><dd class="res">합성 영상을 AI Segmentation으로 검사하는 장비 납품. 검출력 관련 고객 불만 없음</dd></dl></article>
+  <article class="case wide" data-rv><h3>폴란드 이차전지 물류 프로젝트</h3><p class="sub">해외 셋업·PM</p><dl class="rows">
+   <dt>문제</dt><dd>영어·폴란드어·우크라이나어 설비 매뉴얼 500쪽이 필요하고, 외부 번역 견적이 큼</dd>
+   <dt>한 일</dt><dd>셋업·PM을 하면서 현지 인력과 매뉴얼을 직접 제작</dd>
+   <dt>결과</dt><dd class="res">외부 견적 대비 비용 70% 절감</dd></dl></article>
+ </div>
+</div></section>
+
+<section class="sec" id="tools" style="padding-top:0"><div class="w">
+ <div class="sh" data-rv><h2>판단을 빠르게 하려고 도구도 만듭니다</h2><p>코드는 AI 에이전트가 씁니다. 저는 무엇을 만들지 정하고, 현장 기준으로 결과가 맞는지 검증합니다. 육아휴직 기간(2026년 9–11월)에 만들었습니다.</p></div>
+ <article class="tool" data-rv><div><img src="../img/iv_profile.jpg" alt="선 위 밝기 프로파일. Gray·R·G·B 곡선과 커서 위치 값" loading="lazy"><p class="cap">선 위 밝기 프로파일. ELB 개조 때 Blue 채널을 고른 판단을 이 화면에서 합니다.</p></div>
+  <div><h3>ImageViewer</h3><p class="one">광학 검토보고서용 영상 분석 도구</p><dl class="rows">
+   <dt>현장 문제</dt><dd>고객에게 "영상이 잘 보인다"보다 "이 광학계로 이렇게 검사된다"를 보여 줄 때 수주가 잘 됨. ImageJ 화면은 보고서에 쓰기엔 시인성이 부족</dd>
+   <dt>내 판단</dt><dd>광학 엔지니어가 검사 장면을 직접 꾸밀 수 있어야 함. 측정·밝기 프로파일·이진화, 목적별 전처리 조합을 한 화면에</dd>
+   <dt>AI에 시킨 것</dt><dd>기능 구현, 고칠 때마다 화면을 자동 캡처해 비교하는 시험</dd>
+   <dt>검증 결과</dt><dd class="res">광학 검토보고서 제작에 실제 사용 중. 데모 구성 하루 만에 검사 콘셉트 보고서까지 전달</dd></dl>
+   <p class="note">V3(내부 평가 단계): 원 지름 다방향 측정, 원본·결과·설정을 보고서 한 장으로 저장</p></div></article>
+ <article class="tool" data-rv><div><img src="../img/nv_runtime.jpg" alt="NodeVision Runtime 작업자 화면. 큰 OK 판정과 판정값별 여유 막대" loading="lazy"><p class="cap">작업자 화면. 판정값마다 여유가 얼마나 남았는지 막대로 보여 줍니다.</p></div>
+  <div><h3>NodeVision</h3><p class="one">코딩 없이 검사 레시피를 만드는 검사 프로그램</p><dl class="rows">
+   <dt>현장 문제</dt><dd>상용 비전 툴은 1식 250만~500만 원. 현장에서는 조명·위치 변동으로 인한 과검출, 작업자 공차 남용, 레시피 실수가 반복</dd>
+   <dt>내 판단</dt><dd>현장 실수를 막는 기능이 먼저: 기준 영상 비교, 티칭 범위 제한, 레시피 이력 기록, NG 사유를 한 줄 문장으로</dd>
+   <dt>AI에 시킨 것</dt><dd>검사 기능과 엔지니어용·작업자용 화면 구현. 현업 불만 25건과 상용 툴 화면 18건을 조사해 개선 항목 9개를 정함</dd>
+   <dt>검증 결과</dt><dd class="res">정답 좌표를 아는 합성 영상으로 조건별 10회 시험, 패턴 위치 오차 평균 0.05 px 이하</dd></dl>
+   <p class="note">현장 적용 검증은 아직입니다.</p></div></article>
+ <article class="tool" data-rv><div><img src="../img/vf_test.jpg" alt="AI 검사 테스트 화면. 합성 영상에서 스크래치와 찍힘 결함을 찾아 표시" loading="lazy"><p class="cap">학습한 모델로 결함을 판정한 화면. 공개용으로 합성 영상을 썼습니다.</p></div>
+  <div><h3>VisionForge AI</h3><p class="one">상용 AI 라이선스 도입 전 선검토 도구</p><dl class="rows">
+   <dt>현장 문제</dt><dd>AI 검사를 검토하려면 상용 라이선스(최대 약 1,000만 원)가 필요해, 도입 전에 가능성을 볼 방법이 없음</dd>
+   <dt>내 판단</dt><dd>이차전지·수소전지 AI 외관검사에서 학습망을 운영한 경험으로 학습 규칙을 정함: 같은 원본에서 나온 영상은 학습·검증 한쪽에만, 과검출 위치는 재학습 때 집중, 기존 학습망에 이어서 학습</dd>
+   <dt>AI에 시킨 것</dt><dd>라벨링·학습·판정 프로그램 구현, 결과 자동 비교</dd>
+   <dt>검증 결과</dt><dd class="res">CPU만으로 27장 학습 14.5분, 판정 결과 27장 모두 기준과 일치</dd></dl>
+   <p class="note">현장 적용 검증은 아직입니다.</p></div></article>
+ <div class="bento" style="margin-top:24px"><div class="bx s4 dk" data-rv><p class="q">AI가 코드를 써 준다고 누구나 이런 프로그램을 만들지는 못합니다. 무엇을 만들지 분명하게 지시하고, 어느 과정에서 문제가 가장 많이 생기는지 겪어 본 사람이 알려 줘야 AI도 제대로 일합니다.</p></div><div class="bx s2" data-rv><h3 style="font-size:19px">AI 에이전트와 나눈 역할</h3><ul class="ex"><li><span>제가 정하는 것</span><b>무엇을 만들지, 현장에 맞는 방식, 결과가 맞는지</b></li><li><span>에이전트가 하는 것</span><b>코드 작성, 시험 실행, 문서 초안</b></li><li><span>SW 팀과는</span><b>요구사항을 동작하는 시제품으로 전달</b></li></ul></div></div>
+</div></section>
+
+<section class="sec" id="base"><div class="w">
+ <div class="sh" data-rv><h2>9년 동안 다룬 광학계</h2><p>회사별 경력은 제출한 경력기술서에 있습니다.</p></div>
+ <div class="spec"><div class="bx" data-rv><h4>Camera</h4><span class="v">Line(1–4 Line) · TDI · CIS · Area Mono/Color/NIR/SWIR</span></div><div class="bx" data-rv><h4>Lens</h4><span class="v">Telecentric · Macro · 1–15× 전동 줌</span><p><strong>0.5 µm 분해능급</strong> 고배율 AOI와 얼라인 모듈 설계·셋업</p></div><div class="bx" data-rv><h4>Illumination</h4><span class="v">Coaxial · Dark Field · Oblique · Photometric Stereo</span><p>반사 조건에 따른 결함 가시화</p></div><div class="bx" data-rv><h4>PoC</h4><p>분해능·FOV·WD 검토, 광학 조건별 검출력 문서화, <strong>연간 100억 규모</strong> 광학계 검토보고서</p></div></div>
+</div></section>
+<footer class="end" id="contact"><div class="w">
+ 
+ <h2 data-rv>광학계 검토와 PoC, 그리고 그 판단을 빠르게 하는 도구</h2>
+ <a class="mail" href="mailto:Leecornell0131@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Leecornell0131@gmail.com</a>
+ <button class="copy" type="button" data-copy="Leecornell0131@gmail.com">주소 복사</button>
+ <div class="certs"><div data-rv style="--d:0.0s"><b>정보처리기사</b><span>2015.10</span><small>한국산업인력공단</small></div><div data-rv style="--d:0.06s"><b>컴퓨터 교원자격증</b><span>2015.02</span><small>목원대학교</small></div><div data-rv style="--d:0.12s"><b>OPIc 영어</b><span>IM2</span><small>해외 엔지니어와 기술 소통</small></div><div data-rv style="--d:0.18s"><b>학력</b><span>2009–2015</span><small>목원대학교 컴퓨터교육과</small></div><div data-rv style="--d:0.24s"><b>해외 프로젝트 경험</b><small>중국 · 베트남 · 태국 · 폴란드 · 인도</small></div></div>
+ <a class="side" href="../side/"><div><b>업무 외 AI 활용 사례</b><span>베이비노트 · 헬창노트 · Daily English with Soya (앱스토어 출시 2개)</span></div><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ <p class="foot">© 이태우 · 2026</p>
+</div></footer>
+<script>
+(function(){
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add(R?'rm':'js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('[data-rv]').forEach(function(el){if(R)el.classList.add('in');else io.observe(el)});
+  function fmt(v,d){return d?v.toFixed(d):Math.round(v).toString()}
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=parseFloat(el.dataset.count),d=+(el.dataset.dec||0),t0=null;
+    if(R){el.textContent=fmt(to,d);return}
+    function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);el.textContent=fmt(to*k,d);if(k<1)requestAnimationFrame(st)}
+    requestAnimationFrame(st)})},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+  var S=[].slice.call(document.querySelectorAll('[data-scrub]'));
+  var bar=document.querySelector('[data-progress]');
+  function tick(){
+    var vh=innerHeight;
+    S.forEach(function(el){var r=el.getBoundingClientRect(),p;
+      if(el.dataset.scrub==='sticky'){p=-r.top/Math.max(1,r.height-vh)}else{p=(vh-r.top)/(r.height+vh)}
+      p=Math.max(0,Math.min(1,p)); if(R)p=el.dataset.rm?+el.dataset.rm:1;
+      el.style.setProperty('--p',p.toFixed(4));
+      if(el._f)el._f(p);
+    });
+    if(bar){var h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-vh)).toFixed(4)+')'}
+  }
+  window.__scrubHooks=function(sel,f){var el=document.querySelector(sel);if(el)el._f=f};
+  var q=false;function on(){if(!q){q=true;requestAnimationFrame(function(){q=false;tick()})}}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);
+  window.__tick=tick; tick();
+})();
+</script>
+<script>
+(function(){
+ // timeline fill tied differently: use view progress *1.6
+ document.querySelectorAll('.bx').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+ document.querySelectorAll('.chap').forEach(function(ch){
+  var imgs=ch.querySelectorAll('.fr img'),cap=ch.querySelector('.fcap'),steps=ch.querySelectorAll('.step');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    steps.forEach(function(s){s.classList.toggle('on',s===e.target)});
+    var ix=+e.target.dataset.img;imgs.forEach(function(im,k){im.classList.toggle('on',k===ix)});
+    if(cap&&imgs[ix])cap.textContent=imgs[ix].dataset.cap;})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){io.observe(s)}); if(steps[0])steps[0].classList.add('on');
+ });
+ var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]:not(.me)'));
+ var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(a,k){a.classList.toggle('on',k===i)})}})},{rootMargin:'-50% 0px -50% 0px'});
+ secs.forEach(function(s){s&&so.observe(s)});
+ ['p1','p2','p3'].forEach(function(id){var s=document.getElementById(id);s&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a,k){a.classList.toggle('on',k===1)})})},{rootMargin:'-50% 0px -50% 0px'}).observe(s)});
+ var c=document.querySelector('[data-copy]');c&&c.addEventListener('click',function(){try{navigator.clipboard.writeText(c.dataset.copy);c.textContent='복사했어요'}catch(e){}});
+})();
+</script>
+</body>
+</html>
