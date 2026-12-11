@@ -334,8 +334,8 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
  <div class="sh" data-rv><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다.</p></div>
  <div class="cases">
   <article class="case" data-rv><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><dl class="rows">
-   <dt>문제</dt><dd>도포 전후 영상을 빼서 도포면만 찾는 차연산 방식이었는데, 도포 영역에 굴곡이 있어 도포 후 그림자가 생기고 그 그림자까지 불량으로 잡힘</dd>
-   <dt>판단</dt><dd>알고리즘이 아니라 영상에서 그림자를 없애야 한다고 봄. 각도를 맞춘 Dark Field Ring 조명으로 바꾸고, 파장을 비교해 가장 잘 보인 Red를 선택. 채널 중 도포면 대비가 가장 뚜렷한 Blue 채널만 사용</dd>
+   <dt>문제</dt><dd>동축 조명으로 도포 전후 영상을 빼서 도포면만 찾는 차연산 방식이었는데, 도포 영역에 굴곡이 있어 도포 후 그림자가 생기고 그 그림자까지 불량으로 잡힘</dd>
+   <dt>판단</dt><dd>차연산은 그대로 두고, 영상에서 그림자를 없애야 한다고 봄. 동축 조명을 각도를 맞춘 Dark Field Ring 조명으로 바꾸고, 파장을 비교해 가장 잘 보인 Red를 선택. 채널 중 도포면 대비가 가장 뚜렷한 Blue 채널만 사용</dd>
    <dt>결과</dt><dd class="res">검출률 99% (고객사 자재 문제 제외). 10개 양산라인 셋업, 이후 경쟁사 라인도 같은 콘셉트를 채택</dd></dl></article>
   <article class="case" data-rv><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><dl class="rows">
    <dt>문제</dt><dd>웨이퍼를 적층하는 공정이라 조금만 틀어져도 쇼트가 나서 100% 정렬이 필요함. 1–15× 전동 줌 광학계 8개. 배율을 올릴수록 FOV 중심이 한쪽으로 치우침</dd>
