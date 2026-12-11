@@ -349,9 +349,10 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
    <dt>한 일</dt><dd>레이저로 Checker Board를 직접 그려 Calibration 패턴을 만들고 Lens Calibration 적용</dd>
    <dt>결과</dt><dd class="res">좌표 오프셋 해결</dd></dl></article>
   <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><dl class="rows">
-   <dt>목표</dt><dd>한 번 스캔으로 조명 조건이 다른 영상 여러 장을 얻기</dd>
-   <dt>한 일</dt><dd>라인스캔 카메라 1대와 조명 5개를 멀티스트로브로 구성해 1스캔 5영상, Photometric 합성 영상 생성</dd>
-   <dt>결과</dt><dd class="res">합성 영상을 AI Segmentation으로 검사하는 장비 납품</dd></dl></article>
+   <dt>문제</dt><dd>평평해야 할 소재에 생긴 요철·주름을 한 장의 영상으로는 강하게 드러내기 어려움</dd>
+   <dt>판단</dt><dd>방향이 다른 Dark Field 영상을 합성하면 요철이 강조되는 Photometric Stereo를 선택. 상하좌우 Dark Field 4개에 측정 검사용 동축 1개를 더해 라인스캔 1대로 1스캔 5영상을 얻도록 멀티스트로브 구성</dd>
+   <dt>설계</dt><dd>검출 대상이 100 µm 수준이라 광학계 해상도를 약 30 µm로 여유 있게 잡음</dd>
+   <dt>결과</dt><dd class="res">합성 영상을 AI Segmentation으로 검사하는 장비 납품. 검출력 관련 고객 불만 없음</dd></dl></article>
   <article class="case wide" data-rv><h3>폴란드 이차전지 물류 프로젝트</h3><p class="sub">해외 셋업·PM</p><dl class="rows">
    <dt>문제</dt><dd>영어·폴란드어·우크라이나어 설비 매뉴얼 500쪽이 필요하고, 외부 번역 견적이 큼</dd>
    <dt>한 일</dt><dd>셋업·PM을 하면서 현지 인력과 매뉴얼을 직접 제작</dd>
