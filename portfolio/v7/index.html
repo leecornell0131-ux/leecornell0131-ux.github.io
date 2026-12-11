@@ -350,6 +350,9 @@ body{background:
 .tool img{border-color:rgba(255,255,255,.9);box-shadow:0 18px 40px -24px rgba(21,33,50,.45)}
 .tool{border-top-color:var(--line)}
 a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.fig{margin:16px 0 18px;padding:10px 8px 6px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(21,33,50,.04)}
+.fig svg{display:block;width:100%;height:auto;font-family:var(--f)}
+@media (max-width:600px){.fig{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig svg{min-width:540px}}
 </style></head>
 <body>
 <nav class="nav" aria-label="섹션"><a class="me" href="#top">이태우</a><a href="#cases">판단 사례</a><a href="#tools">도구</a><a href="#base">광학계</a><a href="#contact">연락처</a></nav>
@@ -370,22 +373,189 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 <section class="sec" id="cases"><div class="w">
  <div class="sh" data-rv><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다.</p></div>
  <div class="cases">
-  <article class="case" data-rv><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><dl class="rows">
+  <article class="case" data-rv><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="기존 동축 차연산은 굴곡 그림자까지 잡고, Dark Field Ring 조명은 그림자 없이 도포액만 밝게 보이는 개념도">
+<g font-size="11" fill="#5A6879">
+<text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text>
+<text x="260" y="20" font-weight="700" fill="#152132">개조 · Dark Field Ring (Red)</text></g>
+<!-- left -->
+<g>
+<rect x="70" y="34" width="80" height="14" rx="3" fill="#C9D3E0"/><text x="110" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라 + 동축</text>
+<g stroke="#7FB0FF" stroke-width="1.5"><line x1="88" y1="50" x2="88" y2="118"/><line x1="110" y1="50" x2="110" y2="104"/><line x1="132" y1="50" x2="132" y2="118"/></g>
+<path d="M20 130 H80 C92 130 96 104 110 104 C124 104 128 130 140 130 H220" fill="none" stroke="#152132" stroke-width="2"/>
+<path d="M92 128 C100 110 120 110 128 128 Z" fill="#2C66DA" opacity=".35"/>
+<path d="M128 130 C134 131 140 136 150 136 L150 130 Z" fill="#152132" opacity=".55"/>
+<rect x="132" y="132" width="40" height="8" fill="#D9534F" opacity=".25"/>
+<text x="20" y="160" font-size="10.5" fill="#152132">굴곡 옆에 그림자가 생기고</text>
+<text x="20" y="175" font-size="10.5" fill="#D9534F">그림자까지 도포액으로 잡힘 (과검출)</text>
+</g>
+<line x1="240" y1="30" x2="240" y2="185" stroke="#D5DDE8"/>
+<!-- right -->
+<g>
+<rect x="330" y="34" width="60" height="14" rx="3" fill="#C9D3E0"/><text x="360" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라</text>
+<rect x="276" y="84" width="22" height="8" rx="2" fill="#D9534F"/><rect x="422" y="84" width="22" height="8" rx="2" fill="#D9534F"/>
+<g stroke="#D9534F" stroke-width="1.4" opacity=".8"><line x1="298" y1="90" x2="350" y2="112"/><line x1="298" y1="92" x2="338" y2="124"/><line x1="422" y1="90" x2="370" y2="112"/><line x1="422" y1="92" x2="382" y2="124"/></g>
+<path d="M260 130 H320 C332 130 336 104 350 104 C364 104 368 130 380 130 H460" fill="none" stroke="#152132" stroke-width="2"/>
+<path d="M332 128 C340 110 360 110 368 128 Z" fill="#2C66DA" opacity=".55"/>
+<text x="260" y="160" font-size="10.5" fill="#152132">낮은 각도 링 조명으로 그림자 제거</text>
+<text x="260" y="175" font-size="10.5" fill="#2C66DA">Blue 채널만 써서 도포액만 검출 · 99%</text>
+</g>
+</svg></figure><dl class="rows">
    <dt>문제</dt><dd>도포 전후 영상을 빼서 도포면만 찾는 차연산 방식이었는데, 도포 영역에 굴곡이 있어 도포 후 그림자가 생기고 그 그림자까지 불량으로 잡힘</dd>
    <dt>판단</dt><dd>알고리즘이 아니라 영상에서 그림자를 없애야 한다고 봄. 각도를 맞춘 Dark Field Ring 조명으로 바꾸고, 파장을 비교해 가장 잘 보인 Red를 선택. 채널 중 도포면 대비가 가장 뚜렷한 Blue 채널만 사용</dd>
    <dt>결과</dt><dd class="res">검출률 99% (고객사 자재 문제 제외). 10개 양산라인 셋업, 이후 경쟁사 라인도 같은 콘셉트를 채택</dd></dl></article>
-  <article class="case" data-rv><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><dl class="rows">
+  <article class="case" data-rv><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="배율을 올릴수록 FOV 중심이 한쪽으로 치우치고, 마스터 지그로 배율별 XY 오프셋을 재서 스테이지로 보정하는 개념도">
+<text x="20" y="20" font-size="11" font-weight="700" fill="#152132">배율↑ → FOV 중심 치우침</text>
+<rect x="20" y="34" width="150" height="150" fill="none" stroke="#C9D3E0" stroke-width="1.5"/>
+<rect x="62" y="70" width="80" height="80" fill="none" stroke="#7FB0FF" stroke-width="1.5"/>
+<rect x="96" y="96" width="36" height="36" fill="none" stroke="#2C66DA" stroke-width="1.8"/>
+<g fill="#152132"><circle cx="95" cy="109" r="3"/></g>
+<circle cx="105" cy="111" r="3" fill="#7FB0FF"/><circle cx="121" cy="118" r="3" fill="#2C66DA"/>
+<path d="M95 109 L105 111 L121 118" fill="none" stroke="#D9534F" stroke-width="1.4" stroke-dasharray="3 2"/>
+<g font-size="9.5" fill="#5A6879"><text x="24" y="46">1x</text><text x="66" y="82" fill="#5A6879">5x</text><text x="100" y="128" fill="#2C66DA">15x</text></g>
+<text x="20" y="198" font-size="9.5" fill="#5A6879">CCD·렌즈·경통 센터 불일치</text>
+<g font-size="10.5" fill="#152132">
+<text x="200" y="20" font-weight="700">보정 절차</text>
+<g transform="translate(200,34)">
+<rect width="260" height="30" rx="8" fill="#fff" stroke="#D5DDE8"/><text x="12" y="19">Photomask 마스터 지그로 1x 기준 센터링</text></g>
+<g transform="translate(200,74)">
+<rect width="260" height="30" rx="8" fill="#fff" stroke="#D5DDE8"/><text x="12" y="19">배율별 XY 치우침 측정 → 카메라별 오프셋</text></g>
+<g transform="translate(200,114)">
+<rect width="260" height="30" rx="8" fill="#fff" stroke="#D5DDE8"/><text x="12" y="19">고배율 전환 시 스테이지 보정 이동</text></g>
+<g transform="translate(200,154)">
+<rect width="260" height="30" rx="8" fill="#EAF1FF" stroke="#7FB0FF"/><text x="12" y="19" fill="#2C66DA">매 생산 전 재캘리브레이션 (진동에도 기구 변함)</text></g>
+</g>
+<g stroke="#9AA9BD" stroke-width="1.2"><line x1="330" y1="64" x2="330" y2="74"/><line x1="330" y1="104" x2="330" y2="114"/><line x1="330" y1="144" x2="330" y2="154"/></g>
+</svg></figure><dl class="rows">
    <dt>문제</dt><dd>웨이퍼를 적층하는 공정이라 조금만 틀어져도 쇼트가 나서 100% 정렬이 필요함. 1–15× 전동 줌 광학계 8개. 배율을 올릴수록 FOV 중심이 한쪽으로 치우침</dd>
    <dt>원인</dt><dd>CCD 센터, 렌즈 센터, 경통 센터가 조립상 일치하지 않는 줌 동심 문제. 치우침 양은 배율 구간마다, 카메라마다 다름</dd>
    <dt>판단</dt><dd>미세 패턴을 새긴 Photomask를 마스터 지그로 쓰고, 1× 기준 센터링 뒤 배율별 XY 치우침을 측정해 카메라마다 개별 오프셋을 넣음. 고배율로 갈 때 스테이지 보정 이동이 따라가도록 보정 순서를 정의하고 SW 담당자에게 구현 요청</dd>
    <dt>운영</dt><dd>0.5 µm 영역은 작은 진동에도 기구가 달라짐. 그래서 매 생산 전 마스터 지그로 다시 캘리브레이션하고, 저배율로 마크를 찾은 뒤 오프셋을 적용해 고배율 센터링</dd>
    <dt>결과</dt><dd class="res">8축 배치안과 배율별 센터링 보정 절차 확보 (시양산 진행 중)</dd></dl></article>
-  <article class="case" data-rv><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p><dl class="rows">
+  <article class="case" data-rv><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="FOV 중심 제품은 오프셋이 0이고 왼쪽은 마이너스, 오른쪽은 플러스로 커지는 술통형 왜곡 패턴 개념도">
+<defs><marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#D9534F"/></marker>
+<marker id="ab" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#2C66DA"/></marker></defs>
+<text x="20" y="20" font-size="11" font-weight="700" fill="#152132">제품 위치별 오프셋 (엑셀에 배치 그대로 정리)</text>
+<rect x="16" y="30" width="288" height="132" rx="10" fill="none" stroke="#D5DDE8" stroke-dasharray="4 3"/>
+<rect x="31" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="40" y1="44" x2="22.8" y2="44" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="71" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="80" y1="44" x2="68.6" y2="44" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="111" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="120" y1="44" x2="114.3" y2="44" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="151" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<circle cx="160" cy="44" r="2.5" fill="#152132"/>
+<rect x="191" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="200" y1="44" x2="205.7" y2="44" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="231" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="240" y1="44" x2="251.4" y2="44" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="271" y="38" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="280" y1="44" x2="297.2" y2="44" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="31" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="40" y1="76" x2="22.8" y2="76" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="71" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="80" y1="76" x2="68.6" y2="76" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="111" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="120" y1="76" x2="114.3" y2="76" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="151" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<circle cx="160" cy="76" r="2.5" fill="#152132"/>
+<rect x="191" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="200" y1="76" x2="205.7" y2="76" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="231" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="240" y1="76" x2="251.4" y2="76" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="271" y="70" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="280" y1="76" x2="297.2" y2="76" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="31" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="40" y1="108" x2="22.8" y2="108" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="71" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="80" y1="108" x2="68.6" y2="108" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="111" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="120" y1="108" x2="114.3" y2="108" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="151" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<circle cx="160" cy="108" r="2.5" fill="#152132"/>
+<rect x="191" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="200" y1="108" x2="205.7" y2="108" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="231" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="240" y1="108" x2="251.4" y2="108" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="271" y="102" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="280" y1="108" x2="297.2" y2="108" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="31" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="40" y1="140" x2="22.8" y2="140" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="71" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="80" y1="140" x2="68.6" y2="140" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="111" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="120" y1="140" x2="114.3" y2="140" stroke="#D9534F" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="151" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<circle cx="160" cy="140" r="2.5" fill="#152132"/>
+<rect x="191" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="200" y1="140" x2="205.7" y2="140" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="231" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="240" y1="140" x2="251.4" y2="140" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="271" y="134" width="18" height="12" rx="2" fill="#fff" stroke="#9AA9BD"/>
+<line x1="280" y1="140" x2="297.2" y2="140" stroke="#2C66DA" stroke-width="2" marker-end="url(#ab)"/>
+<g font-size="10" fill="#5A6879"><text x="24" y="182" fill="#D9534F">왼쪽 − 오프셋</text><text x="134" y="182">중심 ≈ 0</text><text x="228" y="182" fill="#2C66DA">오른쪽 + 오프셋</text></g>
+<g transform="translate(330,34)">
+<text x="0" y="-2" font-size="11" font-weight="700" fill="#152132">술통형 왜곡</text>
+<path d="M10 14 Q60 2 110 14 Q122 60 110 106 Q60 118 10 106 Q-2 60 10 14Z" fill="none" stroke="#2C66DA" stroke-width="1.6"/>
+<path d="M44 9 Q40 60 44 111 M76 9 Q80 60 76 111 M3 46 Q60 38 117 46 M3 74 Q60 82 117 74" fill="none" stroke="#7FB0FF" stroke-width="1"/>
+<text x="0" y="134" font-size="10" fill="#152132">레이저로 Checker Board를 그려</text>
+<text x="0" y="148" font-size="10" fill="#152132">Lens Calibration → 오프셋 제거</text>
+</g>
+</svg></figure><dl class="rows">
    <dt>문제</dt><dd>150×150 PCB 안 Stiffener 약 30개를 한 번에 찍어 좌표를 보정하는데, 레이저 가공 위치가 어긋남</dd>
    <dt>판단</dt><dd>제품 위치별 오프셋을 엑셀에 정리해 보니 FOV 중심은 거의 0, 왼쪽으로 갈수록 마이너스, 오른쪽으로 갈수록 플러스로 커짐. 술통형 렌즈 왜곡이라고 판단하고 Calibration을 직접 찾아 공부 (2017년, 신입 때)</dd>
    <dt>한 일</dt><dd>레이저로 Checker Board를 직접 그려 Calibration 패턴을 만들고 Lens Calibration 적용</dd>
    <dt>결과</dt><dd class="res">좌표 오프셋 해결</dd></dl></article>
-  <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><dl class="rows">
+  <article class="case" data-rv><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="엔코더 트리거마다 조명 5개를 번갈아 켜서 라인스캔 1대로 영상 5장을 얻고 Photometric Stereo로 합성하는 타이밍 개념도">
+<text x="20" y="20" font-size="11" font-weight="700" fill="#152132">엔코더 트리거마다 조명을 번갈아 점등</text>
+<text x="20" y="49" font-size="10" fill="#5A6879">엔코더</text>
+<rect x="70" y="40" width="5" height="10" fill="#152132"/>
+<rect x="84" y="40" width="5" height="10" fill="#152132"/>
+<rect x="98" y="40" width="5" height="10" fill="#152132"/>
+<rect x="112" y="40" width="5" height="10" fill="#152132"/>
+<rect x="126" y="40" width="5" height="10" fill="#152132"/>
+<rect x="140" y="40" width="5" height="10" fill="#152132"/>
+<rect x="154" y="40" width="5" height="10" fill="#152132"/>
+<rect x="168" y="40" width="5" height="10" fill="#152132"/>
+<rect x="182" y="40" width="5" height="10" fill="#152132"/>
+<rect x="196" y="40" width="5" height="10" fill="#152132"/>
+<rect x="210" y="40" width="5" height="10" fill="#152132"/>
+<rect x="224" y="40" width="5" height="10" fill="#152132"/>
+<rect x="238" y="40" width="5" height="10" fill="#152132"/>
+<rect x="252" y="40" width="5" height="10" fill="#152132"/>
+<rect x="266" y="40" width="5" height="10" fill="#152132"/>
+<text x="20" y="73" font-size="10" fill="#5A6879">DF 상</text>
+<line x1="70" y1="74" x2="280" y2="74" stroke="#D5DDE8"/>
+<rect x="70" y="64" width="8" height="10" rx="1.5" fill="#2C66DA"/>
+<rect x="140" y="64" width="8" height="10" rx="1.5" fill="#2C66DA"/>
+<rect x="210" y="64" width="8" height="10" rx="1.5" fill="#2C66DA"/>
+<text x="20" y="93" font-size="10" fill="#5A6879">DF 하</text>
+<line x1="70" y1="94" x2="280" y2="94" stroke="#D5DDE8"/>
+<rect x="84" y="84" width="8" height="10" rx="1.5" fill="#3FB8AE"/>
+<rect x="154" y="84" width="8" height="10" rx="1.5" fill="#3FB8AE"/>
+<rect x="224" y="84" width="8" height="10" rx="1.5" fill="#3FB8AE"/>
+<text x="20" y="113" font-size="10" fill="#5A6879">DF 좌</text>
+<line x1="70" y1="114" x2="280" y2="114" stroke="#D5DDE8"/>
+<rect x="98" y="104" width="8" height="10" rx="1.5" fill="#7FB0FF"/>
+<rect x="168" y="104" width="8" height="10" rx="1.5" fill="#7FB0FF"/>
+<rect x="238" y="104" width="8" height="10" rx="1.5" fill="#7FB0FF"/>
+<text x="20" y="133" font-size="10" fill="#5A6879">DF 우</text>
+<line x1="70" y1="134" x2="280" y2="134" stroke="#D5DDE8"/>
+<rect x="112" y="124" width="8" height="10" rx="1.5" fill="#5A8DEB"/>
+<rect x="182" y="124" width="8" height="10" rx="1.5" fill="#5A8DEB"/>
+<rect x="252" y="124" width="8" height="10" rx="1.5" fill="#5A8DEB"/>
+<text x="20" y="153" font-size="10" fill="#5A6879">동축</text>
+<line x1="70" y1="154" x2="280" y2="154" stroke="#D5DDE8"/>
+<rect x="126" y="144" width="8" height="10" rx="1.5" fill="#E0A458"/>
+<rect x="196" y="144" width="8" height="10" rx="1.5" fill="#E0A458"/>
+<rect x="266" y="144" width="8" height="10" rx="1.5" fill="#E0A458"/>
+<text x="300" y="20" font-size="11" font-weight="700" fill="#152132">1스캔 → 영상 5장</text>
+<rect x="318" y="42" width="28" height="28" rx="4" fill="#2C66DA" opacity=".28" stroke="#2C66DA"/><rect x="352" y="42" width="28" height="28" rx="4" fill="#3FB8AE" opacity=".28" stroke="#3FB8AE"/><rect x="386" y="42" width="28" height="28" rx="4" fill="#7FB0FF" opacity=".28" stroke="#7FB0FF"/><rect x="318" y="76" width="28" height="28" rx="4" fill="#5A8DEB" opacity=".28" stroke="#5A8DEB"/><rect x="352" y="76" width="28" height="28" rx="4" fill="#E0A458" opacity=".28" stroke="#E0A458"/>
+
+<rect x="318" y="118" width="140" height="44" rx="8" fill="#EAF1FF" stroke="#7FB0FF"/>
+<text x="330" y="136" font-size="10.5" fill="#2C66DA" font-weight="700">Photometric Stereo 합성</text>
+<text x="330" y="152" font-size="10" fill="#152132">요철·주름 강조 → AI 검사</text>
+<text x="20" y="186" font-size="10" fill="#5A6879">표현이 약한 방향은 Dark Field와 동축을 아주 약하게 같이 켬 · 100 µm 결함에 약 30 µm 해상도</text>
+</svg></figure><dl class="rows">
    <dt>문제</dt><dd>평평해야 할 소재에 생긴 요철·주름을 한 장의 영상으로는 강하게 드러내기 어려움</dd>
    <dt>판단</dt><dd>방향이 다른 Dark Field 영상을 합성하면 요철이 강조되는 Photometric Stereo를 선택. 상하좌우 Dark Field 4개에 측정 검사용 동축 1개를 더해 라인스캔 1대로 1스캔 5영상을 얻도록 멀티스트로브 구성</dd>
    <dt>설계</dt><dd>검출 대상이 100 µm 수준이라 광학계 해상도를 약 30 µm로 여유 있게 잡음</dd>
