@@ -373,11 +373,7 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 <section class="sec" id="cases"><div class="w">
  <div class="sh" data-rv><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다.</p></div>
  <div class="cview"><div class="cases">
-  <article class="case mon" data-n="01"><div class="bezel"><div class="screen"><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><figure class="fig"><svg viewBox="0 0 480 200" role="img" aria-label="기존 동축 차연산은 굴곡 그림자까지 잡고, Dark Field Ring 조명은 그림자 없이 도포액만 밝게 보이는 개념도">
-<g font-size="11" fill="#5A6879">
-<text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text>
-<text x="260" y="20" font-weight="700" fill="#152132">개조 · Dark Field Ring (Red) 차연산</text></g>
-<!-- left -->
+  <article class="case mon" data-n="01"><div class="bezel"><div class="screen"><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p><figure class="fig elb"><div class="elbc"><svg viewBox="0 0 240 188" role="img" aria-label="기존 동축 조명 차연산은 굴곡 옆 그림자까지 도포액으로 잡는 개념도"><g font-size="11" fill="#5A6879"><text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text></g>
 <g>
 <rect x="70" y="34" width="80" height="14" rx="3" fill="#C9D3E0"/><text x="110" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라 + 동축</text>
 <g stroke="#7FB0FF" stroke-width="1.5"><line x1="88" y1="50" x2="88" y2="118"/><line x1="110" y1="50" x2="110" y2="104"/><line x1="132" y1="50" x2="132" y2="118"/></g>
@@ -388,8 +384,7 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 <text x="20" y="160" font-size="10.5" fill="#152132">굴곡 옆에 그림자가 생기고</text>
 <text x="20" y="175" font-size="10.5" fill="#D9534F">그림자까지 도포액으로 잡힘 (과검출)</text>
 </g>
-<line x1="240" y1="30" x2="240" y2="185" stroke="#D5DDE8"/>
-<!-- right -->
+</svg><figure><img src="../img/elb_before.png" alt="예시 영상. 동축 조명 차연산 결과에 도포 라인 아래 그림자가 얼룩 노이즈로 함께 잡힘" loading="lazy"><figcaption>동축 조명 차연산 · 그림자 노이즈</figcaption></figure></div><div class="elbc"><svg viewBox="240 0 240 188" role="img" aria-label="Dark Field Ring 조명으로 바꾸면 같은 차연산에서 그림자 없이 도포액만 잡히는 개념도"><g font-size="11" fill="#5A6879"><text x="260" y="20" font-weight="700" fill="#152132">개조 · Dark Field Ring (Red) 차연산</text></g>
 <g>
 <rect x="330" y="34" width="60" height="14" rx="3" fill="#C9D3E0"/><text x="360" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라</text>
 <rect x="276" y="84" width="22" height="8" rx="2" fill="#D9534F"/><rect x="422" y="84" width="22" height="8" rx="2" fill="#D9534F"/>
@@ -399,7 +394,7 @@ a:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
 <text x="260" y="160" font-size="10.5" fill="#152132">낮은 각도 링 조명으로 그림자 제거</text>
 <text x="260" y="175" font-size="10.5" fill="#2C66DA">같은 차연산, 그림자 없이 도포액만 · 99%</text>
 </g>
-</svg><div class="ba"><figure><img src="../img/elb_before.png" alt="예시 영상. 동축 조명 차연산 결과에 도포 라인 아래 그림자가 얼룩 노이즈로 함께 잡힘" loading="lazy"><figcaption>동축 조명 차연산 · 그림자 노이즈</figcaption></figure><figure><img src="../img/elb_after.png" alt="예시 영상. Dark Field 조명 차연산 결과, 도포 라인만 깨끗하게 남음" loading="lazy"><figcaption>Dark Field 차연산 · 도포면만</figcaption></figure></div><p class="fnote">계산으로 만든 예시 영상입니다. 실제 고객 영상이 아닙니다.</p></figure><dl class="rows">
+</svg><figure><img src="../img/elb_after.png" alt="예시 영상. Dark Field 조명 차연산 결과, 도포 라인만 깨끗하게 남음" loading="lazy"><figcaption>Dark Field 차연산 · 도포면만</figcaption></figure></div><p class="fnote">계산으로 만든 예시 영상입니다. 실제 고객 영상이 아닙니다.</p></figure><dl class="rows">
    <dt>문제</dt><dd>동축 조명으로 차연산을 하니 굴곡 그림자까지 잡혀 과검출</dd>
    <dt>판단</dt><dd>차연산은 그대로 두고 조명을 바꿈. Dark Field Ring(Red)과 Blue 채널로 그림자가 없는 영상을 만듦</dd>
    <dt>결과</dt><dd class="res">검출률 99%, 양산 10개 라인 셋업. 경쟁사도 같은 콘셉트 채택</dd></dl></div></div><div class="stand"></div></article>
@@ -600,6 +595,13 @@ html{scroll-snap-type:y proximity}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 8px 4px}
 .ba figure{margin:0}.ba img{width:100%;border-radius:8px;display:block;background:#111}
 .ba figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+.fig.elb{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.fig.elb .elbc{position:relative}.fig.elb .elbc+.elbc::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;border-left:1px solid #D5DDE8}
+.fig.elb .elbc svg{min-width:0}
+.fig.elb figure{margin:2px 4px 4px}.fig.elb img{width:100%;border-radius:8px;display:block;background:#111}
+.fig.elb figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+.fig.elb .fnote{grid-column:1/-1}
+@media (max-width:600px){.fig.elb{grid-template-columns:1fr;overflow-x:visible}.fig.elb .elbc+.elbc::before{display:none}.fig.elb .elbc+.elbc{border-top:1px solid #D5DDE8;margin-top:10px;padding-top:6px}}
 .fnote{font-size:11.5px;color:var(--mute);margin:4px 8px 2px}
 .mon.wide{min-height:auto;padding:8px 0 24px;scroll-snap-align:none}
 </style><defs><filter id="msg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9F0FA"/><stop offset="1" stop-color="#7C8DA6"/></linearGradient><linearGradient id="h0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#22324A"/></linearGradient><linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E9F0FA"/><stop offset="1" stop-color="#7C8DA6"/></linearGradient><linearGradient id="h1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#22324A"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F0FA"/><stop offset="1" stop-color="#7C8DA6"/></linearGradient><linearGradient id="h2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#22324A"/></linearGradient><linearGradient id="g3" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9F0FA"/><stop offset="1" stop-color="#7C8DA6"/></linearGradient><linearGradient id="h3" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#22324A"/></linearGradient></defs>
