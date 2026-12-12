@@ -154,37 +154,95 @@ h1,h2,h3,p,dl,dd{margin:0}img{max-width:100%;display:block}a{color:inherit;text-
  .spec{grid-template-columns:1fr}.spec>div{padding-left:0!important;border-left:0!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== v8.1: v7 nav pill, v7 lens hero, v7-style glass case card ===== */
+:root{--navy:#0E1729;--on2:#AEB9C9;--a1:#2C66DA;--glow-c:#86DCD6;--card:rgba(255,255,255,.62)}
+body{background:
+ radial-gradient(60vw 50vh at 8% 30%,rgba(127,176,255,.22),transparent 70%),
+ radial-gradient(50vw 45vh at 95% 55%,rgba(134,220,214,.18),transparent 70%),
+ radial-gradient(55vw 40vh at 40% 92%,rgba(255,217,168,.14),transparent 70%),
+ var(--paper);background-attachment:fixed}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;
+ background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+ border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -14px rgba(21,33,50,.35);font-size:14px;white-space:nowrap}
+.nav a{padding:7px 14px;border-radius:999px;color:var(--mute);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.nav a:hover:not(.on){color:var(--ink)}
+.nav a.on{background:var(--ink);color:#fff}
+.nav a.me{font-weight:800;color:var(--ink)}
+html{scroll-padding-top:84px}
+/* hero = v7 lens ring */
+.hero{display:block;min-height:auto;max-width:none;margin:0;padding:0 18px;background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate;text-align:center}
+.hero::before{content:"";position:absolute;z-index:-1;width:min(120vw,1100px);aspect-ratio:1;left:50%;top:46%;translate:-50% -50%;border-radius:50%;
+ background:conic-gradient(from 200deg,rgba(127,176,255,0),rgba(127,176,255,.55),rgba(134,220,214,.45),rgba(255,217,168,.35),rgba(127,176,255,0) 70%,rgba(127,176,255,.35));
+ -webkit-mask:radial-gradient(closest-side,transparent 78%,#000 80%,#000 83%,transparent 86%);mask:radial-gradient(closest-side,transparent 78%,#000 80%,#000 83%,transparent 86%);
+ filter:blur(2px);opacity:.7;animation:ring 1.4s var(--ease) both}
+.hero::after{content:"";position:absolute;z-index:-1;width:min(100vw,900px);aspect-ratio:1;left:50%;top:46%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(127,176,255,.16),transparent 70%)}
+@keyframes ring{from{opacity:0;scale:.94}to{opacity:.7;scale:1}}
+.hin{display:block;padding-block:150px 120px;max-width:1100px;margin:0 auto}
+.hero .tag{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px;color:var(--on2)}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:var(--glow-c)}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.12;font-weight:800;letter-spacing:-.045em;margin-top:26px;color:#fff}
+.hero .role{max-width:34ch;margin:26px auto 0;font-size:clamp(19px,2.2vw,26px);font-weight:600;line-height:1.5}
+.hero .lede{max-width:56ch;margin:16px auto 0;color:var(--on2);font-size:16px}
+.factwrap{max-width:1500px;margin:0 auto;padding:0 clamp(18px,5vw,72px)}
+.factwrap .facts{margin-top:clamp(36px,6vh,64px)}
+/* case card like v7 */
+.case{border-top:0;padding:clamp(20px,3vh,36px) 0}
+.case .ch,.case .cbody{position:relative}
+.cardbox{background:var(--card);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+ border:1px solid rgba(255,255,255,.8);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(21,33,50,.04),0 16px 36px -22px rgba(21,33,50,.28);
+ padding:clamp(22px,3vw,44px);position:relative}
+.cardbox::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%)}
+.ch{flex-direction:column;align-items:flex-start;gap:6px}
+.ch h3{order:0}.ch .sub{order:1}
+.cbody{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.vf{background:rgba(255,255,255,.7)}
+.rows{grid-template-columns:64px 1fr;row-gap:22px;column-gap:14px}
+.rows dt{font-size:17px;font-weight:700;color:var(--a1);padding-top:2px}
+.rows dd{font-size:clamp(17px,1.2vw,20px);line-height:1.6;color:#2A2E36}
+.rows dd.res{color:var(--ink);font-weight:700}
+.rows dt:nth-last-of-type(1){color:var(--df)}
+@media (min-width:1900px){.case{min-height:calc(88svh / 1.15)}}
+@media (max-width:1100px){
+ .rail{top:0}
+ .cbody{grid-template-columns:1fr}
+ .cardbox{border-radius:22px}
+ .rows{grid-template-columns:52px 1fr;row-gap:14px}
+ .rows dt{font-size:15px}
+}
+@media (max-width:600px){
+ .nav{top:auto;bottom:14px;font-size:13px}.nav a{padding:7px 10px}.nav a.me{display:none}
+ .hin{padding-block:90px 80px}
+ .hero .tag{font-size:12px;padding:6px 12px;gap:8px}
+ .cardbox{padding:18px 14px;border-radius:18px}
+ .rows{grid-template-columns:1fr;row-gap:2px}.rows dd{margin-bottom:10px}
+ body{padding-bottom:70px}
+}
 </style></head>
 <body>
-<nav class="top" aria-label="섹션"><a class="me" href="#top">이태우</a><span><a href="#cases">판단 사례</a><a href="#tools">도구</a><a href="#base">광학계</a><a href="#contact">연락처</a></span></nav>
+<nav class="nav" aria-label="섹션"><a class="me" href="#top">이태우</a><a href="#cases">판단 사례</a><a href="#tools">도구</a><a href="#base">광학계</a><a href="#contact">연락처</a></nav>
 <header class="hero" id="top">
  <div class="hin">
-  <div class="htext">
-   <p class="who">이태우 · 머신비전 광학 엔지니어 · 경력 9년</p>
-   <h1>현장 문제를 정의하고<br>검증으로 답합니다</h1>
-   <p class="lede">광학계 검토, 조명 선정, 검사 셋업을 9년 동안 해 왔습니다. 판단에 필요한 도구가 없으면 AI 에이전트에게 맡겨 만들고, 결과가 맞는지는 제가 검증합니다.</p>
-  </div>
-  <svg class="reticle" viewBox="0 0 400 400" aria-hidden="true">
-   <g class="rt-ring"><circle cx="200" cy="200" r="168" fill="none" stroke="currentColor" stroke-width="1.2"/>
-   <circle cx="200" cy="200" r="118" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 6"/></g>
-   <g class="rt-ticks" stroke="currentColor" stroke-width="1"><line x1="32" y1="196" x2="32" y2="204"/><line x1="44" y1="196" x2="44" y2="204"/><line x1="56" y1="196" x2="56" y2="204"/><line x1="68" y1="196" x2="68" y2="204"/><line x1="80" y1="196" x2="80" y2="208"/><line x1="92" y1="196" x2="92" y2="204"/><line x1="104" y1="196" x2="104" y2="204"/><line x1="116" y1="196" x2="116" y2="204"/><line x1="128" y1="196" x2="128" y2="204"/><line x1="140" y1="196" x2="140" y2="208"/><line x1="152" y1="196" x2="152" y2="204"/><line x1="164" y1="196" x2="164" y2="204"/><line x1="176" y1="196" x2="176" y2="204"/><line x1="188" y1="196" x2="188" y2="204"/><line x1="212" y1="196" x2="212" y2="204"/><line x1="224" y1="196" x2="224" y2="204"/><line x1="236" y1="196" x2="236" y2="204"/><line x1="248" y1="196" x2="248" y2="204"/><line x1="260" y1="196" x2="260" y2="208"/><line x1="272" y1="196" x2="272" y2="204"/><line x1="284" y1="196" x2="284" y2="204"/><line x1="296" y1="196" x2="296" y2="204"/><line x1="308" y1="196" x2="308" y2="204"/><line x1="320" y1="196" x2="320" y2="208"/><line x1="332" y1="196" x2="332" y2="204"/><line x1="344" y1="196" x2="344" y2="204"/><line x1="356" y1="196" x2="356" y2="204"/><line x1="368" y1="196" x2="368" y2="204"/><line x1="196" y1="32" x2="204" y2="32"/><line x1="196" y1="44" x2="204" y2="44"/><line x1="196" y1="56" x2="204" y2="56"/><line x1="196" y1="68" x2="204" y2="68"/><line x1="196" y1="80" x2="208" y2="80"/><line x1="196" y1="92" x2="204" y2="92"/><line x1="196" y1="104" x2="204" y2="104"/><line x1="196" y1="116" x2="204" y2="116"/><line x1="196" y1="128" x2="204" y2="128"/><line x1="196" y1="140" x2="208" y2="140"/><line x1="196" y1="152" x2="204" y2="152"/><line x1="196" y1="164" x2="204" y2="164"/><line x1="196" y1="176" x2="204" y2="176"/><line x1="196" y1="188" x2="204" y2="188"/><line x1="196" y1="212" x2="204" y2="212"/><line x1="196" y1="224" x2="204" y2="224"/><line x1="196" y1="236" x2="204" y2="236"/><line x1="196" y1="248" x2="204" y2="248"/><line x1="196" y1="260" x2="208" y2="260"/><line x1="196" y1="272" x2="204" y2="272"/><line x1="196" y1="284" x2="204" y2="284"/><line x1="196" y1="296" x2="204" y2="296"/><line x1="196" y1="308" x2="204" y2="308"/><line x1="196" y1="320" x2="208" y2="320"/><line x1="196" y1="332" x2="204" y2="332"/><line x1="196" y1="344" x2="204" y2="344"/><line x1="196" y1="356" x2="204" y2="356"/><line x1="196" y1="368" x2="204" y2="368"/></g>
-   <g stroke="currentColor" stroke-width="1"><line x1="20" y1="200" x2="380" y2="200"/><line x1="200" y1="20" x2="200" y2="380"/></g>
-   <g class="rt-spot"><circle cx="200" cy="200" r="54" fill="none" stroke="var(--df)" stroke-width="2"/><circle cx="200" cy="200" r="3.5" fill="var(--df)"/></g>
-  </svg>
+  <span class="tag"><i></i>이태우 · 머신비전 광학 엔지니어 · 경력 9년</span>
+  <h1>현장 문제를 정의하고<br>검증으로 답합니다</h1>
+  <p class="role">광학계 검토, 조명 선정, 검사 셋업을 9년 동안 해 왔습니다.</p>
+  <p class="lede">판단에 필요한 도구가 없으면 AI 에이전트에게 맡겨 만들고, 결과가 맞는지는 제가 검증합니다.</p>
  </div>
+</header>
+<div class="factwrap">
  <dl class="facts">
   <div><dt>9<small>년</small></dt><dd>라인스캔·에어리어·고배율 광학계 셋업</dd></div>
   <div><dt>10<small>개 라인</small></dt><dd>ELB 도포액 검출 광학계 양산 셋업</dd></div>
   <div><dt>0.5<small>µm</small></dt><dd>Wafer Bonding 얼라인 광학계</dd></div>
   <div><dt>70<small>%</small></dt><dd>설비 매뉴얼 번역 비용 절감</dd></div>
  </dl>
-</header>
+</div>
 
 <section id="cases" class="cases">
  <aside class="rail" aria-label="사례 목록"><p>현장에서 내린 판단</p><a href="#elb">ELB 도포액 검출</a><a href="#wb">Wafer Bonding 얼라인</a><a href="#laser">레이저–카메라 오프셋</a><a href="#ps">5조명 멀티스트로브</a><a href="#pl">폴란드 물류 프로젝트</a></aside>
  <div class="clist">
   <div class="intro"><h2>현장에서 내린 판단</h2><p>문제를 어떻게 보고 무엇을 골랐는지를 중심으로 적었습니다. 그림과 영상은 모두 계산으로 만든 예시입니다.</p></div>
-  <article class="case" id="elb" data-case><header class="ch"><p class="sub">디스플레이 도포 공정</p><h3>ELB 도포액 검출 광학계 개조</h3></header><div class="cbody"><div class="cfig"><figure class="fig vf elb"><div class="elbc"><svg viewBox="0 0 240 188" role="img" aria-label="기존 동축 조명 차연산은 굴곡 옆 그림자까지 도포액으로 잡는 개념도"><g font-size="11" fill="#5A6879"><text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text></g>
+  <article class="case" id="elb" data-case><div class="cardbox"><header class="ch"><h3>ELB 도포액 검출 광학계 개조</h3><p class="sub">디스플레이 도포 공정</p></header><div class="cbody"><div class="cfig"><figure class="fig vf elb"><div class="elbc"><svg viewBox="0 0 240 188" role="img" aria-label="기존 동축 조명 차연산은 굴곡 옆 그림자까지 도포액으로 잡는 개념도"><g font-size="11" fill="#5A6879"><text x="20" y="20" font-weight="700" fill="#152132">기존 · 동축 조명 차연산</text></g>
 <g>
 <rect x="70" y="34" width="80" height="14" rx="3" fill="#C9D3E0"/><text x="110" y="44" text-anchor="middle" font-size="9" fill="#152132">카메라 + 동축</text>
 <g stroke="#7FB0FF" stroke-width="1.5"><line x1="88" y1="50" x2="88" y2="118"/><line x1="110" y1="50" x2="110" y2="104"/><line x1="132" y1="50" x2="132" y2="118"/></g>
@@ -208,7 +266,7 @@ h1,h2,h3,p,dl,dd{margin:0}img{max-width:100%;display:block}a{color:inherit;text-
 </svg><figure><img src="../img/elb_after.png" alt="예시 영상. Dark Field 조명 차연산 결과, 도포 라인만 깨끗하게 남음" loading="lazy"><figcaption>Dark Field 차연산 · 도포면만</figcaption></figure></div><p class="fnote">계산으로 만든 예시 영상입니다. 실제 고객 영상이 아닙니다.</p></figure></div><dl class="rows">
    <dt>문제</dt><dd>동축 조명으로 차연산을 하니 굴곡 그림자까지 잡혀 과검출</dd>
    <dt>판단</dt><dd>차연산은 그대로 두고 조명을 바꿈. Dark Field Ring(Red)과 Blue 채널로 그림자가 없는 영상을 만듦</dd>
-   <dt>결과</dt><dd class="res">검출률 99%, 양산 10개 라인 셋업. 경쟁사도 같은 콘셉트 채택</dd></dl></div></article><article class="case" id="wb" data-case><header class="ch"><p class="sub">고배율 얼라인 모듈</p><h3>0.5 µm Wafer Bonding 얼라인</h3></header><div class="cbody"><div class="cfig"><figure class="fig vf split"><svg class="desk" viewBox="0 0 480 200" role="img" aria-label="배율을 올릴수록 FOV 중심이 같은 방향으로 더 크게 치우치고, 마스터 지그로 배율별 XY 오프셋을 재서 스테이지로 보정하는 개념도">
+   <dt>결과</dt><dd class="res">검출률 99%, 양산 10개 라인 셋업. 경쟁사도 같은 콘셉트 채택</dd></dl></div></div></article><article class="case" id="wb" data-case><div class="cardbox"><header class="ch"><h3>0.5 µm Wafer Bonding 얼라인</h3><p class="sub">고배율 얼라인 모듈</p></header><div class="cbody"><div class="cfig"><figure class="fig vf split"><svg class="desk" viewBox="0 0 480 200" role="img" aria-label="배율을 올릴수록 FOV 중심이 같은 방향으로 더 크게 치우치고, 마스터 지그로 배율별 XY 오프셋을 재서 스테이지로 보정하는 개념도">
 <defs><marker id="wbm" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#D9534F"/></marker></defs>
 <text x="20" y="20" font-size="11" font-weight="700" fill="#152132">얼라인 마크를 줌인하면</text>
 <style>
@@ -272,7 +330,7 @@ h1,h2,h3,p,dl,dd{margin:0}img{max-width:100%;display:block}a{color:inherit;text-
 </svg><p class="fnote mob">15x에선 마크 일부만 보여 못 찾음 · 방향은 같고 배율 따라 커짐</p></figure></div><dl class="rows">
    <dt>문제</dt><dd>웨이퍼 적층 본딩은 정렬 오차가 0.5µm를 넘으면 쇼트가 남. 그런데 줌을 올리면 FOV 중심이 치우침</dd>
    <dt>판단</dt><dd>원인은 줌 동심 불일치. Photomask 마스터 지그로 배율별 오프셋을 재서 스테이지로 보정</dd>
-   <dt>결과</dt><dd class="res">광학계 8개 배치안과 보정 절차 확보. 매 생산 전 재캘리브레이션 (시양산 중)</dd></dl></div></article><article class="case" id="laser" data-case><header class="ch"><p class="sub">레이저 커팅 비전</p><h3>레이저–카메라 좌표 오프셋</h3></header><div class="cbody"><div class="cfig"><figure class="fig vf split"><svg class="desk" viewBox="0 0 480 200" role="img" aria-label="FOV 중심 제품은 오프셋이 0이고 바깥으로 갈수록 중심 반대 방향으로 오프셋이 커지는 술통형 왜곡 개념도">
+   <dt>결과</dt><dd class="res">광학계 8개 배치안과 보정 절차 확보. 매 생산 전 재캘리브레이션 (시양산 중)</dd></dl></div></div></article><article class="case" id="laser" data-case><div class="cardbox"><header class="ch"><h3>레이저–카메라 좌표 오프셋</h3><p class="sub">레이저 커팅 비전</p></header><div class="cbody"><div class="cfig"><figure class="fig vf split"><svg class="desk" viewBox="0 0 480 200" role="img" aria-label="FOV 중심 제품은 오프셋이 0이고 바깥으로 갈수록 중심 반대 방향으로 오프셋이 커지는 술통형 왜곡 개념도">
 <defs><marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#D9534F"/></marker>
 <marker id="ab" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#2C66DA"/></marker></defs>
 <text x="20" y="20" font-size="11" font-weight="700" fill="#152132">제품 위치별 오프셋 (엑셀에 배치 그대로 정리)</text>
@@ -524,7 +582,7 @@ h1,h2,h3,p,dl,dd{margin:0}img{max-width:100%;display:block}a{color:inherit;text-
 </svg></figure></div><dl class="rows">
    <dt>문제</dt><dd>레이저 가공 위치와 비전 좌표가 어긋남 (2017년, 신입)</dd>
    <dt>판단</dt><dd>위치별 오프셋을 엑셀에 펼쳐 보니 중심 0, 바깥일수록 커짐. 술통형 왜곡</dd>
-   <dt>결과</dt><dd class="res">레이저로 Checker Board를 그려 Lens Calibration, 오프셋 제거</dd></dl></div></article><article class="case" id="ps" data-case><header class="ch"><p class="sub">수소전지 소재 외관검사</p><h3>5조명 멀티스트로브 검사</h3></header><div class="cbody"><div class="cfig"><figure class="fig vf"><svg class="ms" viewBox="0 0 480 252" role="img" aria-label="Dark Field 라인 조명 2개와 Oblique 조명 2개, 동축 조명이 1번부터 5번까지 차례로 켜지고 카메라가 찍을 때마다 영상이 한 장씩 나와 5장을 합성하는 애니메이션">
+   <dt>결과</dt><dd class="res">레이저로 Checker Board를 그려 Lens Calibration, 오프셋 제거</dd></dl></div></div></article><article class="case" id="ps" data-case><div class="cardbox"><header class="ch"><h3>5조명 멀티스트로브 검사</h3><p class="sub">수소전지 소재 외관검사</p></header><div class="cbody"><div class="cfig"><figure class="fig vf"><svg class="ms" viewBox="0 0 480 252" role="img" aria-label="Dark Field 라인 조명 2개와 Oblique 조명 2개, 동축 조명이 1번부터 5번까지 차례로 켜지고 카메라가 찍을 때마다 영상이 한 장씩 나와 5장을 합성하는 애니메이션">
 <style>@keyframes ms-l0{0%,0.00%{opacity:0}0.83%,14.17%{opacity:1}15.83%,100%{opacity:0}}
 .ms .l0{animation:ms-l0 6.0s infinite}
 @keyframes ms-i0{0%,6.50%{opacity:0;transform:scale(.6)}9.17%{opacity:1;transform:scale(1)}93.33%{opacity:1;transform:scale(1)}98.33%,100%{opacity:0;transform:scale(1)}}
@@ -673,10 +731,10 @@ html{scroll-snap-type:y proximity}
 </svg></figure></div><dl class="rows">
    <dt>문제</dt><dd>평평해야 할 소재의 요철·주름이 영상 한 장으로는 잘 안 보임</dd>
    <dt>판단</dt><dd>Dark Field 4방향과 동축, 1스캔 5영상을 Photometric Stereo로 합성. 약한 방향은 동축을 살짝 같이</dd>
-   <dt>결과</dt><dd class="res">100 µm 결함에 30 µm 해상도로 설계, AI 검사 장비 납품</dd></dl></div></article><article class="case nofig" id="pl" data-case><header class="ch"><p class="sub">해외 셋업·PM</p><h3>폴란드 이차전지 물류 프로젝트</h3></header><div class="cbody"><dl class="rows">
+   <dt>결과</dt><dd class="res">100 µm 결함에 30 µm 해상도로 설계, AI 검사 장비 납품</dd></dl></div></div></article><article class="case nofig" id="pl" data-case><div class="cardbox"><header class="ch"><h3>폴란드 이차전지 물류 프로젝트</h3><p class="sub">해외 셋업·PM</p></header><div class="cbody"><dl class="rows">
    <dt>문제</dt><dd>영어·폴란드어·우크라이나어 설비 매뉴얼 500쪽</dd>
    <dt>판단</dt><dd>현지 인력을 직접 뽑아 기술 내용을 설명하며 함께 제작</dd>
-   <dt>결과</dt><dd class="res">외부 견적 대비 비용 70% 절감</dd></dl></div></article>
+   <dt>결과</dt><dd class="res">외부 견적 대비 비용 70% 절감</dd></dl></div></div></article>
  </div>
 </section>
 
@@ -703,6 +761,10 @@ html{scroll-snap-type:y proximity}
  var cs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cs.indexOf(e.target);links.forEach(function(a,k){a.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});
  cs.forEach(function(c){c&&io.observe(c)});
+ var nl=[].slice.call(document.querySelectorAll('.nav a:not(.me)'));
+ var ns=nl.map(function(a){return document.querySelector(a.getAttribute('href'))});
+ function spy(){var y=innerHeight*.4,k=-1;ns.forEach(function(c,i){if(c&&c.getBoundingClientRect().top<=y)k=i});nl.forEach(function(a,i){a.classList.toggle('on',i===k)})}
+ addEventListener('scroll',spy,{passive:true});spy();
  var b=document.querySelector('.copy');if(b)b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='복사됨'})});
 })();
 </script>
